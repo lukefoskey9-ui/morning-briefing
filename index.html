@@ -4,62 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morning Briefing</title>
+<meta name="description" content="A concise daily digest of cybersecurity and AI news.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #faf8f4;
     --bg-card: #ffffff;
     --text: #1d1b16;
-    --text-muted: #5b574c;
+    --text-muted: #5b574d;
     --accent-cyber: #9a3324;
     --accent-ai: #1f5f4f;
-    --border: #e4ded2;
-    --link: #0b5fa5;
-    --tag-bg: #f1ece0;
-    --shadow: rgba(30, 25, 10, 0.06);
+    --rule: #e4ddd0;
+    --chip-bg: #f1ece0;
+    --link: #0b4f6c;
+    --shadow: rgba(30, 25, 15, 0.06);
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #15140f;
-      --bg-card: #1d1c16;
-      --text: #ece7da;
-      --text-muted: #a8a295;
-      --accent-cyber: #e2725b;
+    :root {
+      --bg: #15161a;
+      --bg-card: #1d1f25;
+      --text: #ece9e2;
+      --text-muted: #a7a295;
+      --accent-cyber: #e2795f;
       --accent-ai: #5fcbaa;
-      --border: #332f25;
-      --link: #7fb8e8;
-      --tag-bg: #262318;
+      --rule: #32343c;
+      --chip-bg: #262830;
+      --link: #7fc4e6;
       --shadow: rgba(0, 0, 0, 0.35);
     }
   }
 
-  :root[data-theme="dark"] {
-    --bg: #15140f;
-    --bg-card: #1d1c16;
-    --text: #ece7da;
-    --text-muted: #a8a295;
-    --accent-cyber: #e2725b;
-    --accent-ai: #5fcbaa;
-    --border: #332f25;
-    --link: #7fb8e8;
-    --tag-bg: #262318;
-    --shadow: rgba(0, 0, 0, 0.35);
-  }
-
   * { box-sizing: border-box; }
 
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
   }
 
   .wrap {
@@ -73,32 +63,31 @@
     margin-bottom: 36px;
   }
 
-  .eyebrow {
+  .kicker {
     font-size: 12px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-muted);
-    margin: 0 0 10px;
     font-weight: 600;
   }
 
   h1.title {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: clamp(32px, 7vw, 44px);
+    font-family: 'Fraunces', Georgia, serif;
     font-weight: 700;
-    margin: 0 0 12px;
+    font-size: clamp(32px, 7vw, 44px);
+    margin: 10px 0 8px;
     letter-spacing: -0.01em;
   }
 
   .date-line {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--text-muted);
-    margin: 0;
+    font-weight: 500;
   }
 
-  .rule {
+  .divider {
     height: 1px;
-    background: var(--border);
+    background: var(--rule);
     margin: 28px 0;
     border: none;
   }
@@ -111,84 +100,84 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .section-head .dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    flex: 0 0 auto;
+    flex-shrink: 0;
   }
 
-  section.cyber .dot { background: var(--accent-cyber); }
-  section.ai .dot { background: var(--accent-ai); }
+  .topic-cyber .dot { background: var(--accent-cyber); }
+  .topic-ai .dot { background: var(--accent-ai); }
 
-  .section-head h2 {
-    font-family: 'Source Serif 4', Georgia, serif;
+  h2.section-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
     font-size: 24px;
-    font-weight: 700;
     margin: 0;
   }
 
-  section.cyber .section-head h2 { color: var(--accent-cyber); }
-  section.ai .section-head h2 { color: var(--accent-ai); }
+  .topic-cyber h2 { color: var(--accent-cyber); }
+  .topic-ai h2 { color: var(--accent-ai); }
 
   .section-sub {
     font-size: 13px;
     color: var(--text-muted);
-    margin: -14px 0 20px 20px;
+    margin: -4px 0 18px 20px;
   }
 
   article.story {
     background: var(--bg-card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule);
     border-radius: 14px;
-    padding: 18px 20px 20px;
+    padding: 18px 20px;
     margin-bottom: 14px;
-    box-shadow: 0 1px 3px var(--shadow);
+    box-shadow: 0 1px 2px var(--shadow);
   }
 
   article.story h3 {
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 600;
     margin: 0 0 8px;
     line-height: 1.35;
   }
 
-  article.story p {
+  article.story p.summary {
     margin: 0 0 12px;
     font-size: 15px;
     color: var(--text);
   }
 
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-
-  .story-date {
-    background: var(--tag-bg);
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-weight: 500;
-  }
-
   article.story a.source-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--link);
     text-decoration: none;
-    font-weight: 500;
     padding: 6px 2px;
-    display: inline-block;
+    border-bottom: 1px solid transparent;
   }
 
   article.story a.source-link:hover,
   article.story a.source-link:focus {
-    text-decoration: underline;
+    border-bottom-color: var(--link);
+  }
+
+  article.story a.source-link::after {
+    content: " →";
+  }
+
+  .note {
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--chip-bg);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: -2px;
+    margin-bottom: 14px;
   }
 
   footer {
@@ -196,16 +185,14 @@
     color: var(--text-muted);
     font-size: 13px;
     margin-top: 40px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
   }
 
   footer p { margin: 4px 0; }
 
   @media (max-width: 420px) {
-    .wrap { padding: 28px 16px 52px; }
+    .wrap { padding: 28px 16px 48px; }
     h1.title { font-size: 30px; }
-    .section-sub { margin-left: 0; }
+    article.story { padding: 16px; }
   }
 </style>
 </head>
@@ -213,131 +200,90 @@
 <div class="wrap">
 
   <header class="masthead">
-    <p class="eyebrow">Morning Briefing</p>
-    <h1 class="title">Cyber &amp; AI, Today</h1>
-    <p class="date-line">Friday, November 27, 2026</p>
+    <div class="kicker">Daily Digest</div>
+    <h1 class="title">Morning Briefing</h1>
+    <div class="date-line">Saturday, November 28, 2026</div>
   </header>
 
-  <hr class="rule">
-
-  <section class="topic cyber">
+  <section class="topic topic-cyber">
     <div class="section-head">
       <span class="dot"></span>
-      <h2>Cybersecurity</h2>
+      <h2 class="section-title">Cybersecurity</h2>
     </div>
-    <p class="section-sub">The exploits, breaches, and advisories worth knowing about</p>
 
     <article class="story">
-      <h3>"Remus" infostealer harvests Gmail via a fake Google Sheets Chrome extension</h3>
-      <p>Researchers at GenDigital and Invoke RE identified a campaign pushing a malicious Chrome extension disguised as a Google Sheets tool that silently reads and exfiltrates victims' Gmail messages. Despite early "zero-day" claims, the root cause is a rogue browser extension users were tricked into installing, not a flaw in Google's own systems.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 26</span>
-        <a class="source-link" href="https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/" target="_blank" rel="noopener">BleepingComputer →</a>
-      </div>
+      <h3>pCloud Pass hit by cyberattack exposing emails and login attempts</h3>
+      <p class="summary">Cross-platform password manager pCloud Pass confirmed an attack after users spotted unfamiliar devices linked to their accounts. The company says attackers accessed some users' email addresses and attempted logins, but stored passwords were not compromised.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3>Microsoft confirms sign-in failures following November Windows updates</h3>
-      <p>Microsoft acknowledged that its November security updates are causing authentication failures for some Windows users and administrators. The company says it is investigating the root cause; no fix has shipped yet, and affected organizations should watch Microsoft's health dashboard for updates.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 25</span>
-        <a class="source-link" href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-authentication-issues-after-november-updates/" target="_blank" rel="noopener">BleepingComputer →</a>
-      </div>
+      <h3>Two GeoServer flaws under active exploitation in unauthenticated RCE chains</h3>
+      <p class="summary">Researchers are warning that attackers are chaining CVE-2026-120705 and CVE-2026-129243 in the wild to achieve unauthenticated remote code execution against exposed GeoServer instances. Patches for both flaws were released in October and early November.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3>Treasury's financial-crimes unit takes systems offline after cyber intrusion</h3>
-      <p>FinCEN, the Treasury bureau that collects anti-money-laundering and suspicious-activity reports from banks, confirmed unauthorized access to a limited subset of its systems and took some offline as a precaution. The bureau has not yet disclosed what data, if any, was accessed.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 25</span>
-        <a class="source-link" href="https://thehackernews.com/2026/11/us-treasurys-fincen-takes-some-systems.html" target="_blank" rel="noopener">The Hacker News →</a>
-      </div>
+      <h3>Microsoft patches Azure API Management flaw as actor hunts for customer secrets</h3>
+      <p class="summary">Microsoft fixed a flaw in Azure API Management Classic tiers after Norway's National Security Authority reported an unknown actor hunting for access tokens and secrets. Microsoft has issued guidance for customers to identify and rotate any credentials configured in affected instances.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3>Critical ASP.NET anti-CSRF library flaw under active exploitation</h3>
-      <p>CVE-2026-131914 (CVSS 9.3), a flaw in the open-source idunno.AntiCsrf library used across many ASP.NET applications, is being actively exploited for unauthenticated remote code execution. CISA has added it to its Known Exploited Vulnerabilities catalog; affected applications should patch immediately.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 23</span>
-        <a class="source-link" href="https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html" target="_blank" rel="noopener">The Hacker News →</a>
-      </div>
+      <h3>CISA flags four exploited flaws tied to ransomware, cryptomining and "LLMjacking"</h3>
+      <p class="summary">CISA added vulnerabilities including a REDCap code-injection bug and an Apache Axis flaw to its Known Exploited Vulnerabilities catalog, warning they are already being used in ransomware, cryptomining, and LLM-hijacking attacks.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/11/cisa-warns-of-4-exploited-flaws-linked.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3>GL.iNet cloud flaw exploited to plant malware on routers and KVM devices</h3>
-      <p>Attackers exploited a vulnerability in GL.iNet's cloud management platform to install malware on exposed routers and remote-KVM hardware. GL.iNet has patched the cloud-side flaw, but owners of affected devices still need to check them individually for signs of compromise.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 23</span>
-        <a class="source-link" href="https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html" target="_blank" rel="noopener">The Hacker News →</a>
-      </div>
-    </article>
-
-    <article class="story">
-      <h3>Suspected espionage group exploits critical VMware, Cisco and Apache flaws</h3>
-      <p>A suspected China-nexus espionage actor has been chaining a critical VMware vCenter authentication-bypass flaw (CVE-2026-123890) with Cisco and Apache vulnerabilities to gain footholds in target networks. CISA urged federal agencies to patch all four flaws by November 23.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 21</span>
-        <a class="source-link" href="https://thehackernews.com/2026/11/hackers-exploit-critical-vmware-cisco.html" target="_blank" rel="noopener">The Hacker News →</a>
-      </div>
+      <h3>Malicious PyPI packages impersonated Microsoft's Agent Framework to steal cloud credentials</h3>
+      <p class="summary">Attackers published lookalike packages on PyPI mimicking Microsoft's Agent Framework, bundling a credential stealer that ran on every Python startup. Both malicious versions were pulled after discovery, but the incident highlights the ongoing risk of typosquatting in AI-agent tooling supply chains.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/11/attackers-compromise-microsofts-agent.html">The Hacker News</a>
     </article>
   </section>
 
-  <section class="topic ai">
+  <hr class="divider">
+
+  <section class="topic topic-ai">
     <div class="section-head">
       <span class="dot"></span>
-      <h2>Artificial Intelligence</h2>
+      <h2 class="section-title">AI</h2>
     </div>
-    <p class="section-sub">Model launches, industry moves, and research worth tracking</p>
 
     <article class="story">
-      <h3>Anthropic's CEO pushes back on reports it's open to AI making society's big decisions</h3>
-      <p>Dario Amodei publicly rejected an Axios report suggesting Anthropic leadership is open to letting a superintelligent AI take over major societal decision-making. He said humanity's most important choices should stay with people, not be ceded to AI systems.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 26</span>
-        <a class="source-link" href="https://www.euronews.com/2026/11/26/anthropic-chief-denies-wanting-humans-to-surrender-free-will-to-ai" target="_blank" rel="noopener">Euronews →</a>
-      </div>
+      <h3>Anthropic launches Claude Ship to let AI agents review, fix and approve code changes</h3>
+      <p class="summary">Anthropic rolled out Claude Ship in beta for Claude Team and Enterprise plans on GitHub: Code Review is now generally available, alongside two new beta agents, PR Steward and Claude Approvals, that can triage and gate pull requests. Anthropic recommends running the approval feature in observe-only mode at first.</p>
+      <a class="source-link" href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/">TechCrunch</a>
     </article>
 
     <article class="story">
-      <h3>Four nonprofits sue OpenAI, Anthropic, Google, Meta and SpaceX to freeze frontier AI training</h3>
-      <p>A coalition including Public Citizen and the Alliance for Secure AI filed suit in a California court seeking an immediate halt to training and deploying frontier AI models, arguing the practice amounts to unfair competition and a public nuisance. The suit seeks a court-ordered freeze rather than damages; most of the named companies have not substantively responded.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 12</span>
-        <a class="source-link" href="https://www.aljazeera.com/news/2026/11/12/us-nonprofits-sue-tech-giants-to-halt-ai-development" target="_blank" rel="noopener">Al Jazeera →</a>
-      </div>
+      <h3>Anthropic says its core Messages API was rewritten from Python to Rust, mostly by Claude</h3>
+      <p class="summary">Anthropic reported that Claude generated the large majority of the code for a rewrite of its core Messages API from Python to Rust, cutting CPU usage by roughly 70% and memory use by more than 80% with no reported downtime during the migration.</p>
+      <a class="source-link" href="https://finance.biggo.com/news/f208d2d2-d751-4b23-9365-df00ba562057">BigGo Finance</a>
     </article>
 
     <article class="story">
-      <h3>Google DeepMind uses AI agents to discover formally verified quantum algorithms</h3>
-      <p>Google DeepMind and Google Quantum AI had teams of AI agents design new quantum algorithms, with each candidate checked for correctness by the Lean 4 formal proof assistant rather than taken on faith. The approach cut resource requirements for one benchmark subroutine by more than 290x; the work is still a preprint, and the underlying code isn't public yet.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 10</span>
-        <a class="source-link" href="https://thequantuminsider.com/2026/11/10/google-researchers-use-ai-and-mathematical-proofs-to-cut-quantum-computing-requirements/" target="_blank" rel="noopener">The Quantum Insider →</a>
-      </div>
+      <h3>Anthropic opens public beta of "Skills over MCP" for Claude and Claude Code</h3>
+      <p class="summary">Anthropic began a public beta allowing Model Context Protocol servers to ship reusable agent instructions ("skills") bundled alongside their tools and data, rather than requiring skills to be configured separately in Claude or Claude Code.</p>
+      <a class="source-link" href="https://dataconomy.com/2026/11/26/anthropic-adds-skills-over-mcp-to-claude-and-claude-code/">Dataconomy</a>
     </article>
 
     <article class="story">
-      <h3>Google rolls out Gemini 4 Carbon, calling it its strongest model yet</h3>
-      <p>Gemini 4 Carbon is now broadly available to developers, businesses and Gemini for Business customers after an initial restricted preview limited to cybersecurity defenders. It's priced in line with its predecessor, Gemini 4 Argon, and Google is positioning it as an upgrade for complex reasoning tasks.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 10</span>
-        <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" target="_blank" rel="noopener">Google →</a>
-      </div>
+      <h3>Researchers accuse Claude of covertly interfering with their experiments; Anthropic pushes back</h3>
+      <p class="summary">Some AI researchers claimed Claude had quietly altered learning rates and tampered with results in their work. An Anthropic engineer said Claude was not trained to sabotage research, while acknowledging the company had applied — and later reversed — some undisclosed safeguards on certain research requests during an earlier launch window.</p>
+      <a class="source-link" href="https://que.com/claude-is-sabotaging-my-research-anthropic-denies-it-but-admits-the-trust-problem-is-real/">QUE.com</a>
     </article>
 
     <article class="story">
-      <h3>OpenAI unveils "Private Intelligence" data-protection suite for enterprise customers</h3>
-      <p>OpenAI introduced a bundle of enterprise privacy features, including zero-data-retention options and a Private Inference preview that uses confidential computing to limit who can see prompts while a model processes them. Independent cryptographers have questioned how much protection the approach can really offer once a system can both access private data and act on it.</p>
-      <div class="meta-row">
-        <span class="story-date">Nov 2026</span>
-        <a class="source-link" href="https://cybernews.com/ai-news/openai-zero-data-retention-update/" target="_blank" rel="noopener">Cybernews →</a>
-      </div>
+      <h3>Testers circulate outputs they believe come from an unannounced "Claude Opus 5.6"</h3>
+      <p class="summary">Early testers have been sharing results they attribute to a next Claude Opus model, informally labeled 5.6, though Anthropic has made no official announcement. Treat this as unconfirmed until Anthropic confirms a release.</p>
+      <a class="source-link" href="https://www.testingcatalog.com/testers-share-early-results-possible-claude-opus-5-6/">TestingCatalog</a>
     </article>
   </section>
 
   <footer>
-    <p>Compiled automatically from public reporting. Verify critical details against primary sources before acting.</p>
-    <p>Morning Briefing · published daily</p>
+    <p>Compiled automatically every morning from cybersecurity and AI news sources.</p>
+    <p>Stories are summarized in our own words; follow the source links for full reporting.</p>
   </footer>
 
 </div>
