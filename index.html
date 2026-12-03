@@ -4,61 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morning Briefing</title>
+<meta name="description" content="A concise daily digest of cybersecurity and AI news.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f5f0;
+    --bg: #faf8f4;
     --bg-card: #ffffff;
-    --text: #1c1b1a;
-    --text-muted: #5b5750;
-    --text-faint: #8a8578;
+    --text: #1d1b16;
+    --text-muted: #5b574d;
     --accent-cyber: #9a3324;
-    --accent-ai: #2c5f4f;
-    --rule: #e3ddd1;
-    --chip-cyber-bg: #f3e3df;
-    --chip-cyber-text: #7a281c;
-    --chip-ai-bg: #e2ece7;
-    --chip-ai-text: #234a3d;
-    --link: #1c1b1a;
-    --shadow: rgba(28, 27, 26, 0.06);
+    --accent-ai: #1f5f4f;
+    --rule: #e4ddd0;
+    --chip-bg: #f1ece0;
+    --link: #0b4f6c;
+    --shadow: rgba(30, 25, 15, 0.06);
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #15140f;
-      --bg-card: #1d1c17;
-      --text: #efece2;
-      --text-muted: #b4ae9f;
-      --text-faint: #827c6c;
-      --accent-cyber: #e8836d;
-      --accent-ai: #7fcbae;
-      --rule: #34321f;
-      --chip-cyber-bg: #3a221c;
-      --chip-cyber-text: #f0a893;
-      --chip-ai-bg: #1f352c;
-      --chip-ai-text: #a3ddc4;
-      --link: #efece2;
-      --shadow: rgba(0, 0, 0, 0.3);
+    :root {
+      --bg: #15161a;
+      --bg-card: #1d1f25;
+      --text: #ece9e2;
+      --text-muted: #a7a295;
+      --accent-cyber: #e2795f;
+      --accent-ai: #5fcbaa;
+      --rule: #32343c;
+      --chip-bg: #262830;
+      --link: #7fc4e6;
+      --shadow: rgba(0, 0, 0, 0.35);
     }
-  }
-
-  :root[data-theme="dark"] {
-    --bg: #15140f;
-    --bg-card: #1d1c17;
-    --text: #efece2;
-    --text-muted: #b4ae9f;
-    --text-faint: #827c6c;
-    --accent-cyber: #e8836d;
-    --accent-ai: #7fcbae;
-    --rule: #34321f;
-    --chip-cyber-bg: #3a221c;
-    --chip-cyber-text: #f0a893;
-    --chip-ai-bg: #1f352c;
-    --chip-ai-text: #a3ddc4;
-    --link: #efece2;
-    --shadow: rgba(0, 0, 0, 0.3);
   }
 
   * { box-sizing: border-box; }
@@ -67,62 +43,56 @@
     margin: 0;
     padding: 0;
     background: var(--bg);
+    color: var(--text);
   }
 
   body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: var(--text);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    padding: 0 16px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
   }
 
-  .page {
+  .wrap {
     max-width: 680px;
     margin: 0 auto;
-    padding: 40px 0 72px;
+    padding: 36px 20px 64px;
   }
 
   header.masthead {
     text-align: center;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--rule);
     margin-bottom: 36px;
   }
 
   .kicker {
     font-size: 12px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-faint);
+    color: var(--text-muted);
     font-weight: 600;
-    margin: 0 0 10px;
   }
 
   h1.title {
-    font-family: "Source Serif 4", Georgia, serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-weight: 700;
     font-size: clamp(32px, 7vw, 44px);
-    margin: 0 0 12px;
+    margin: 10px 0 8px;
     letter-spacing: -0.01em;
   }
 
   .date-line {
     font-size: 15px;
     color: var(--text-muted);
-    margin: 0;
     font-weight: 500;
   }
 
-  .intro {
-    font-size: 15px;
-    color: var(--text-muted);
-    text-align: center;
-    max-width: 480px;
-    margin: 14px auto 0;
+  .divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 28px 0;
+    border: none;
   }
 
-  section.section {
+  section.topic {
     margin-bottom: 44px;
   }
 
@@ -130,165 +100,174 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
-  .section-head h2 {
-    font-family: "Source Serif 4", Georgia, serif;
+  .section-head .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .topic-cyber .dot { background: var(--accent-cyber); }
+  .topic-ai .dot { background: var(--accent-ai); }
+
+  h2.section-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
     font-size: 24px;
-    font-weight: 700;
     margin: 0;
   }
 
-  .section.cyber .section-head h2 { color: var(--accent-cyber); }
-  .section.ai .section-head h2 { color: var(--accent-ai); }
+  .topic-cyber h2 { color: var(--accent-cyber); }
+  .topic-ai h2 { color: var(--accent-ai); }
 
-  .chip {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 100px;
-  }
-
-  .section.cyber .chip { background: var(--chip-cyber-bg); color: var(--chip-cyber-text); }
-  .section.ai .chip { background: var(--chip-ai-bg); color: var(--chip-ai-text); }
-
-  .story {
+  article.story {
     background: var(--bg-card);
     border: 1px solid var(--rule);
     border-radius: 14px;
-    padding: 20px 22px;
+    padding: 18px 20px;
     margin-bottom: 14px;
-    box-shadow: 0 1px 3px var(--shadow);
+    box-shadow: 0 1px 2px var(--shadow);
   }
 
-  .story h3 {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 18.5px;
+  article.story h3 {
+    font-size: 16.5px;
     font-weight: 600;
-    line-height: 1.3;
     margin: 0 0 8px;
+    line-height: 1.35;
   }
 
-  .story p {
-    font-size: 15px;
-    color: var(--text-muted);
+  article.story p.summary {
     margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--text);
   }
 
-  .story a.source {
+  article.story a.source-link {
+    display: inline-block;
     font-size: 13px;
     font-weight: 600;
     color: var(--link);
     text-decoration: none;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 1px;
-    display: inline-block;
-    min-height: 24px;
-    line-height: 24px;
+    padding: 6px 2px;
+    border-bottom: 1px solid transparent;
   }
 
-  .story a.source:hover { opacity: 0.7; }
+  article.story a.source-link:hover,
+  article.story a.source-link:focus {
+    border-bottom-color: var(--link);
+  }
+
+  article.story a.source-link::after {
+    content: " →";
+  }
 
   footer {
     text-align: center;
-    padding-top: 28px;
-    border-top: 1px solid var(--rule);
-    color: var(--text-faint);
+    color: var(--text-muted);
     font-size: 13px;
+    margin-top: 40px;
   }
 
   footer p { margin: 4px 0; }
 
   @media (max-width: 420px) {
-    .page { padding: 28px 0 56px; }
-    .story { padding: 16px 18px; }
+    .wrap { padding: 28px 16px 48px; }
+    h1.title { font-size: 30px; }
+    article.story { padding: 16px; }
   }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="wrap">
 
   <header class="masthead">
-    <p class="kicker">Daily Digest</p>
+    <div class="kicker">Daily Digest</div>
     <h1 class="title">Morning Briefing</h1>
-    <p class="date-line">Wednesday, December 2, 2026</p>
-    <p class="intro">Your two-minute read on what moved overnight in cybersecurity and AI.</p>
+    <div class="date-line">Thursday, December 3, 2026</div>
   </header>
 
-  <section class="section cyber">
+  <section class="topic topic-cyber">
     <div class="section-head">
-      <h2>Cybersecurity</h2>
-      <span class="chip">Security</span>
+      <span class="dot"></span>
+      <h2 class="section-title">Cybersecurity</h2>
     </div>
 
-    <div class="story">
-      <h3>Suspected China-nexus group exploited VMware vCenter zero-day for months</h3>
-      <p>Google's Mandiant and GTIG say a suspected PRC-linked group (tracked as ARMORY CASTLE, formerly UNC5221) exploited a critical VMware vCenter authentication-bypass flaw (CVE-2026-123890, CVSS 9.8) well before Broadcom shipped a patch. The group reportedly chained it with a separate BeyondTrust Remote Support zero-day to gain unauthenticated administrator access to vSphere environments. No workaround exists — unpatched vCenter deployments should be updated immediately.</p>
-      <a class="source" href="https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/" target="_blank" rel="noopener">SecurityWeek →</a>
-    </div>
+    <article class="story">
+      <h3>18-year-old UEFI firmware flaw can bypass Secure Boot entirely</h3>
+      <p class="summary">Anthropic and Google researchers disclosed CVE-2026-97631, a critical remote-code-execution bug in the TianoCore EDK II network-boot driver that dates back to 2008. Because the flaw triggers before Secure Boot ever checks anything, enabling Secure Boot alone won't stop it — affected server makers now need to isolate provisioning networks or disable network boot until firmware updates ship.</p>
+      <a class="source-link" href="https://anthropic.com/research/server-firmware-vulnerability">Anthropic</a>
+    </article>
 
-    <div class="story">
-      <h3>Google patches Chrome's eighth exploited zero-day of the year</h3>
-      <p>Google pushed an emergency Chrome update (157.0.8103.50/.51) fixing CVE-2026-125350, which attackers were already exploiting in the wild. It's the eighth actively-exploited Chrome zero-day patched in 2026. CISA has added the flaw to its Known Exploited Vulnerabilities catalog — update your browser now.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/google-patches-eighth-chrome-zero-day-exploited-in-attacks-this-year/" target="_blank" rel="noopener">BleepingComputer →</a>
-    </div>
+    <article class="story">
+      <h3>Rejetto HTTP File Server servers actively scanned for critical RCE flaw</h3>
+      <p class="summary">Attackers are mass-scanning the internet for Rejetto HTTP File Server instances vulnerable to CVE-2026-61500, a 9.3-severity authentication weakness affecting versions 3.0.0 through 3.2.0 that can lead to full remote code execution. A fix is available in version 3.2.1; unpatched servers should be considered at imminent risk.</p>
+      <a class="source-link" href="https://www.bleepingcomputer.com/news/security/rejetto-hfs-servers-now-actively-scanned-for-critical-rce-flaw/">BleepingComputer</a>
+    </article>
 
-    <div class="story">
-      <h3>TYPO3 confirms active exploitation of Form Framework flaw</h3>
-      <p>TYPO3 has confirmed that CVE-2026-125160, an information-disclosure bug in its Form Framework, is being actively exploited to expose the public URLs of files uploaded through TYPO3-powered web forms. Site operators are urged to update to 14.3.12, 13.4.40, 12.4.52, or the matching patch release for older supported branches.</p>
-      <a class="source" href="https://securityonline.info/typo3-vulnerability-cve-2026-125160-exploited/" target="_blank" rel="noopener">SecurityOnline →</a>
-    </div>
+    <article class="story">
+      <h3>JERA, Japan's largest power generator, discloses network breach</h3>
+      <p class="summary">JERA said an unauthorized party accessed its systems over the weekend, and it is still investigating what data was touched. The company says it has found no impact so far on power-plant operations or electricity supply, and the incident adds to a recent wave of major breach disclosures across Japan, including at railway operator Keio and Rakuten Securities.</p>
+      <a class="source-link" href="https://therecord.media/japan-jera-cyberattack-energy">The Record</a>
+    </article>
 
-    <div class="story">
-      <h3>CISA sets deadline after Puppet Enterprise RCE flaw exploited in attacks</h3>
-      <p>CISA added a critical deserialization vulnerability in Perforce's Puppet Enterprise (CVE-2026-115731, CVSS ~9.4) to its Known Exploited Vulnerabilities catalog, ordering federal civilian agencies to remediate it by December 1. The bug lets an attacker holding a Puppet CA-signed certificate achieve code execution on the Puppet Server — a serious risk given Puppet's role configuring fleets of endpoints. Fixed versions shipped November 3.</p>
-      <a class="source" href="https://thehackernews.com/2026/11/hackers-exploiting-critical-puppet-rce.html" target="_blank" rel="noopener">The Hacker News →</a>
-    </div>
+    <article class="story">
+      <h3>Extortion group claims Foxconn breach, demands $15M in Bitcoin</h3>
+      <p class="summary">A group calling itself WhiteArmor claims to have stolen roughly 12GB of Foxconn data, including job-applicant records, and is threatening to leak it unless paid $15 million in Bitcoin by December 19. Foxconn has not confirmed or denied the claim, and no independent party has verified the stolen data — treat it as an unverified extortion claim for now.</p>
+      <a class="source-link" href="https://crypto.news/foxconn-whitearmor-bitcoin-demand/">crypto.news</a>
+    </article>
+
+    <article class="story">
+      <h3>Hackers flood Hugging Face and GitHub with 5,000+ fake game-cheat lures</h3>
+      <p class="summary">JFrog researchers identified more than 3,500 malicious Hugging Face Spaces linked to over 1,500 GitHub repositories, all posing as game cheats and bots to trick users into installing malware. The campaign illustrates how AI model-hosting platforms are increasingly being abused as malware-distribution infrastructure.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html">The Hacker News</a>
+    </article>
+
+    <article class="story">
+      <h3>AI pentesting tool abused by criminals turns out to be hackable itself</h3>
+      <p class="summary">Researchers found that ARTEX, an AI-driven hacking and penetration-testing framework increasingly abused by cybercriminals, can itself be compromised by its intended targets using decoy services. The finding offers defenders a potential way to turn the tables on attackers relying on the tool.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html">The Hacker News</a>
+    </article>
   </section>
 
-  <section class="section ai">
+  <hr class="divider">
+
+  <section class="topic topic-ai">
     <div class="section-head">
-      <h2>Artificial Intelligence</h2>
-      <span class="chip">AI</span>
+      <span class="dot"></span>
+      <h2 class="section-title">AI</h2>
     </div>
 
-    <div class="story">
-      <h3>Anthropic closes its initial public offering</h3>
-      <p>Anthropic announced the closing of its IPO, including the full exercise of underwriters' option to purchase additional shares, alongside a concurrent private placement. The close caps a rapid public-markets process that began with an S-1 filing in late October and a roadshow in early November.</p>
-      <a class="source" href="https://www.anthropic.com/news/ipo-close" target="_blank" rel="noopener">Anthropic →</a>
-    </div>
+    <article class="story">
+      <h3>Anthropic delays its next frontier model, calls for an industry "speed limit"</h3>
+      <p class="summary">CEO Dario Amodei said Anthropic is pushing back the start of pretraining for its next model from November to January to give safety, security, and alignment work more time, and will extend the delay further if it isn't satisfied by then. He also proposed legislation requiring similar pacing industry-wide, including a mandatory waiting period before new models can help build their successors.</p>
+      <a class="source-link" href="https://axios.com/2026/11/30/new-essay-pacing-ai-delay">Axios</a>
+    </article>
 
-    <div class="story">
-      <h3>Anthropic ships Claude Fable 5.2 and Claude Mythos 5.2</h3>
-      <p>Anthropic released updated versions of its Fable and Mythos model lines, continuing its practice of iterating quickly on both its broadly-available and more capability-restricted frontier models.</p>
-      <a class="source" href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener">Anthropic →</a>
-    </div>
+    <article class="story">
+      <h3>EU's ban on AI "nudifier" apps and AI-generated CSAM takes effect</h3>
+      <p class="summary">A new prohibition under the EU AI Act's Digital Omnibus took effect December 2, barring AI systems that generate sexualized deepfakes of real identifiable people or child sexual abuse material. The European Parliament approved the measure, though enforcement capacity among national authorities remains limited.</p>
+      <a class="source-link" href="https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban">European Parliament</a>
+    </article>
 
-    <div class="story">
-      <h3>OpenAI releases GPT-6.2 Astra and GPT-6.2 Sol</h3>
-      <p>OpenAI launched two new models: GPT-6.2 Astra, a frontier model for the hardest projects, and GPT-6.2 Sol, a cheaper model aimed at everyday work. Both are available in ChatGPT and via the API, and both meet OpenAI's "Critical" cybersecurity threshold under its Preparedness Framework, shipping with tighter safeguards against misuse for offensive cyber tasks.</p>
-      <a class="source" href="https://openai.com/index/introducing-gpt-6-2-astra-sol" target="_blank" rel="noopener">OpenAI →</a>
-    </div>
+    <article class="story">
+      <h3>OpenAI widens rollout of "Dots," its always-on AI agent</h3>
+      <p class="summary">OpenAI is extending access to Dots — an agent that keeps working on its own cloud computer even after a user closes the chat — to more ChatGPT Plus and Pro subscribers beyond the initial rollout. The move signals OpenAI's push toward agents that act autonomously over long stretches rather than only responding in a single session.</p>
+      <a class="source-link" href="https://www.bloomberg.com/news/articles/2026-12-02/openai-rolls-out-its-always-on-agent-dots-to-more-users">Bloomberg</a>
+    </article>
 
-    <div class="story">
-      <h3>Google DeepMind introduces Gemini 4 Neon</h3>
-      <p>Google DeepMind added Gemini 4 Neon to its Gemini 4 lineup, positioned as a mid-tier model for complex coding, research, and science work at a lower cost per task than Gemini 4 Carbon. Neon is also designed to act as an orchestrator, directing lighter Gemini 4 Hydrogen subagents inside Google's Antigravity agentic platform.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Google Blog →</a>
-    </div>
-
-    <div class="story">
-      <h3>Meta pivots away from Llama branding with Muse Wonder models</h3>
-      <p>Meta unveiled Muse Wonder and Muse Wonder Full, new frontier-class models the company says perform strongly on tasks involving personal and professional agents, long-term memory, and coding. The launch, from Meta's Superintelligence Labs, continues the company's shift away from its open-weights Llama strategy toward a more competitive, closed model line aimed at OpenAI and Anthropic.</p>
-      <a class="source" href="https://www.axios.com/2026/10/12/meta-new-ai-models-anthropic-openai" target="_blank" rel="noopener">Axios →</a>
-    </div>
+    <article class="story">
+      <h3>OpenAI countersues Apple, alleging trade-secret theft</h3>
+      <p class="summary">OpenAI filed counterclaims against Apple in federal court, accusing it of stealing trade secrets and improperly pressuring hardware suppliers that work with both companies. The filing inverts Apple's earlier lawsuit, which alleged two former Apple employees carried confidential hardware files to OpenAI; Apple says its own review found no OpenAI confidential information involved.</p>
+      <a class="source-link" href="https://9to5mac.com/2026/11/27/openai-countersues-apple-alleging-trade-secret-theft-and-supplier-threats/">9to5Mac</a>
+    </article>
   </section>
 
   <footer>
-    <p>Compiled automatically every morning from public reporting.</p>
-    <p>Sources linked above — verify details for anything you plan to act on.</p>
+    <p>Compiled automatically every morning from cybersecurity and AI news sources.</p>
+    <p>Stories are summarized in our own words; follow the source links for full reporting.</p>
   </footer>
 
 </div>
