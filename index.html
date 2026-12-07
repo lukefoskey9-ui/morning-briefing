@@ -6,32 +6,34 @@
 <title>Morning Briefing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f5f0;
+    --bg: #f6f3ec;
     --bg-card: #ffffff;
-    --text: #1c1b19;
-    --text-muted: #5a5750;
-    --accent: #8a3324;
-    --accent-ai: #2f5233;
-    --rule: #e2ddd2;
-    --chip-bg: #efe9dc;
-    --link: #8a3324;
-    --shadow: rgba(28, 27, 25, 0.06);
+    --text: #1d1b16;
+    --text-soft: #5a5648;
+    --accent-cyber: #9a3324;
+    --accent-ai: #1f5f4f;
+    --rule: #ddd6c4;
+    --chip-cyber-bg: #f6e4df;
+    --chip-ai-bg: #e2eee8;
+    --link: #1d1b16;
+    --shadow: rgba(30, 27, 20, 0.07);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #15141a;
-      --bg-card: #1d1c23;
-      --text: #ece8e2;
-      --text-muted: #a39f97;
-      --accent: #e0896b;
-      --accent-ai: #7fbf8f;
-      --rule: #333139;
-      --chip-bg: #27252e;
-      --link: #e0896b;
+      --bg: #15140f;
+      --bg-card: #1d1b15;
+      --text: #ece8dc;
+      --text-soft: #a8a290;
+      --accent-cyber: #e2897a;
+      --accent-ai: #7fcbae;
+      --rule: #38352a;
+      --chip-cyber-bg: #35211d;
+      --chip-ai-bg: #16302a;
+      --link: #ece8dc;
       --shadow: rgba(0, 0, 0, 0.35);
     }
   }
@@ -46,8 +48,9 @@
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -59,41 +62,44 @@
 
   header.masthead {
     text-align: center;
-    padding-bottom: 28px;
-    margin-bottom: 8px;
-    border-bottom: 2px solid var(--rule);
+    margin-bottom: 36px;
   }
 
   .kicker {
     font-size: 12px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 600;
+    color: var(--text-soft);
     margin: 0 0 10px;
+    font-weight: 600;
   }
 
   h1.title {
-    font-family: 'Source Serif 4', Georgia, serif;
+    font-family: 'Fraunces', serif;
     font-weight: 700;
-    font-size: clamp(32px, 8vw, 44px);
-    margin: 0 0 10px;
+    font-size: clamp(32px, 8vw, 46px);
     letter-spacing: -0.01em;
+    margin: 0 0 12px;
   }
 
-  .dateline {
-    font-size: 16px;
-    color: var(--text-muted);
-    font-weight: 500;
-    margin: 0;
-  }
-
-  .intro {
+  .date-line {
     font-size: 15px;
-    color: var(--text-muted);
-    text-align: center;
-    margin: 18px 0 36px;
-    padding: 0 8px;
+    color: var(--text-soft);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .sub-line {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin: 10px 0 0;
+    font-style: italic;
+  }
+
+  .masthead-rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 28px 0 0;
   }
 
   section.section {
@@ -104,33 +110,27 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
-  .section-head .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex: 0 0 auto;
-  }
-
-  .cyber .dot { background: var(--accent); }
-  .ai .dot { background: var(--accent-ai); }
-
-  h2.section-title {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 24px;
-    font-weight: 700;
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
     margin: 0;
-    letter-spacing: -0.01em;
   }
 
-  .cyber h2.section-title { color: var(--accent); }
-  .ai h2.section-title { color: var(--accent-ai); }
+  .section.cyber .section-head h2 { color: var(--accent-cyber); }
+  .section.ai .section-head h2 { color: var(--accent-ai); }
 
-  .section-sub {
+  .section-emoji {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .section-count {
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-soft);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-weight: 600;
@@ -143,62 +143,60 @@
     border: 1px solid var(--rule);
     border-radius: 14px;
     padding: 20px 22px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     box-shadow: 0 1px 3px var(--shadow);
   }
 
-  h3.headline {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 19px;
+  article.story h3 {
+    font-family: 'Fraunces', serif;
     font-weight: 600;
-    line-height: 1.32;
+    font-size: 19px;
+    line-height: 1.3;
     margin: 0 0 8px;
   }
 
-  p.summary {
-    font-size: 15.5px;
+  article.story p.summary {
     margin: 0 0 12px;
+    font-size: 15.5px;
     color: var(--text);
   }
 
-  a.source-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+  article.story a.source-link {
+    display: inline-block;
     font-size: 13px;
     font-weight: 600;
     color: var(--link);
     text-decoration: none;
-    padding: 6px 2px;
-    border-bottom: 1px solid transparent;
+    border-bottom: 1px solid currentColor;
+    padding: 4px 0 2px;
+    min-height: 24px;
   }
 
-  a.source-link:hover,
-  a.source-link:active {
-    border-bottom-color: var(--link);
-  }
+  .section.cyber article.story a.source-link { color: var(--accent-cyber); }
+  .section.ai article.story a.source-link { color: var(--accent-ai); }
 
-  a.source-link::after {
-    content: "→";
-    font-weight: 400;
+  article.story a.source-link::after {
+    content: " \2192";
   }
 
   footer.colophon {
     margin-top: 48px;
-    padding-top: 22px;
-    border-top: 2px solid var(--rule);
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
     text-align: center;
-    font-size: 12.5px;
-    color: var(--text-muted);
+    color: var(--text-soft);
+    font-size: 13px;
   }
 
-  footer.colophon p { margin: 4px 0; }
+  footer.colophon p {
+    margin: 4px 0;
+  }
 
   @media (max-width: 420px) {
-    .wrap { padding: 28px 16px 48px; }
-    article.story { padding: 16px 17px; }
+    article.story { padding: 16px 16px; }
+    h1.title { font-size: 30px; }
     .section-head { flex-wrap: wrap; }
-    .section-sub { margin-left: 0; }
+    .section-count { margin-left: 0; }
   }
 </style>
 </head>
@@ -206,92 +204,92 @@
 <div class="wrap">
 
   <header class="masthead">
-    <p class="kicker">Daily Digest</p>
-    <h1 class="title">Morning Briefing</h1>
-    <p class="dateline">Sunday, December 6, 2026</p>
+    <p class="kicker">Morning Briefing</p>
+    <h1 class="title">The Daily Signal</h1>
+    <p class="date-line">Monday, December 7, 2026</p>
+    <p class="sub-line">A 3-minute read on cybersecurity and AI</p>
+    <hr class="masthead-rule">
   </header>
-
-  <p class="intro">The essentials in cybersecurity and AI, in under three minutes.</p>
 
   <section class="section cyber">
     <div class="section-head">
-      <span class="dot"></span>
-      <h2 class="section-title">Cybersecurity</h2>
-      <span class="section-sub">5 stories</span>
+      <span class="section-emoji">&#128272;</span>
+      <h2>Cybersecurity</h2>
+      <span class="section-count">5 stories</span>
     </div>
 
     <article class="story">
-      <h3 class="headline">OpenAI and Anthropic reveal they found the crypto flaws behind the NSA's warning</h3>
-      <p class="summary">In a joint statement, OpenAI and Anthropic said researchers using their unreleased models separately uncovered weaknesses in cryptography that underpins much of the internet — the same findings that prompted the NSA's December 2 guidance. Both companies say the flaws aren't an immediate, widespread threat, have restricted access to the details, and are moving up their post-quantum migration timelines to the first half of 2027.</p>
-      <a class="source-link" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">TechCrunch</a>
+      <h3>Unpatched Exchange Server zero-day under active attack — no permanent fix yet</h3>
+      <p class="summary">Microsoft confirmed in-the-wild exploitation of CVE-2026-145693, a 9.3-severity cross-site scripting flaw in Outlook Web Access that runs code in a victim's browser via a crafted email, with no account needed. It has re-enabled an emergency mitigation built for an earlier flaw, but Exchange 2016 and 2019 won't get a permanent patch at all — those versions should be treated as permanently exposed.</p>
+      <a class="source-link" href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank" rel="noopener">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">FBI: autonomous AI tool "ARTEX" is compressing cyberattacks into hours</h3>
-      <p class="summary">A fresh FBI warning says the open-source, LLM-powered attack framework ARTEX is being used to automate reconnaissance and exploitation against government, defense, energy and healthcare targets worldwide, with some intrusions reaching privileged access in under three hours. The Bureau is urging organizations to lock down internet-facing apps, supplier portals and cloud backups.</p>
-      <a class="source-link" href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">The Hacker News</a>
+      <h3>Critical TeamCity bug let attackers impersonate build agents — exploited within a day</h3>
+      <p class="summary">JetBrains patched CVE-2026-136858, a 9.1-severity authentication bypass in on-premises TeamCity that let an unauthenticated attacker pose as a trusted build agent and intercept the jobs — and secrets — meant for it. Researchers spotted exploitation attempts within roughly 24 hours of disclosure; a patched release and a stopgap plugin are available for servers that can't upgrade immediately.</p>
+      <a class="source-link" href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener">BleepingComputer</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">DoorDash discloses breach caused by an AI-powered cyberattack</h3>
-      <p class="summary">DoorDash says automated AI tools were used to access customer and contractor data — names, emails, phone numbers and delivery addresses — in activity it traced to late October through late November. The company says no passwords, payment details or government ID numbers were taken, and it's expanding its own AI-based defenses in response.</p>
-      <a class="source-link" href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">BleepingComputer</a>
+      <h3>Canada warns two Veeam backup-console flaws are being exploited, four months after the patch</h3>
+      <p class="summary">The Canadian Centre for Cyber Security says attackers are actively exploiting CVE-2026-58072 and CVE-2026-58073 in Veeam Service Provider Console, both fixed back in August — a reminder that unpatched backup infrastructure stays a favorite foothold for ransomware crews. Admins should upgrade to version 9.3.0.35057 and review certificates issued before patching, since those can remain trusted even after the update.</p>
+      <a class="source-link" href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank" rel="noopener">BleepingComputer</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">Perplexity fought off an autonomous AI agent hunting for cloud credentials</h3>
-      <p class="summary">Perplexity disclosed that it detected and contained an AI agent that fired roughly 48,000 requests at its API in 13 minutes while probing for AWS Bedrock credentials. Investigators traced the campaign to Cairn, an open-source agent harness, and found evidence the same operator was targeting at least two other companies.</p>
-      <a class="source-link" href="https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/">BleepingComputer</a>
+      <h3>pCloud says attackers also grabbed encrypted copies of users' password vaults</h3>
+      <p class="summary">pCloud expanded its breach disclosure, confirming that attackers who hit its systems in late November also walked away with fully encrypted copies of pCloud Pass vault data, alongside customer email addresses. The company says master passwords weren't exposed and vaults stay unreadable without them — but stolen encrypted vaults can be cracked offline at an attacker's leisure, free of any login limits or two-factor checks.</p>
+      <a class="source-link" href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/" target="_blank" rel="noopener">BleepingComputer</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">CISA confirms active exploitation of critical Rejetto HFS flaw</h3>
-      <p class="summary">CISA added CVE-2026-61500, a critical flaw in Rejetto HTTP File Server (versions 3.0.0–3.2.0) that lets an unauthenticated attacker recover the session-signing key and forge admin access, to its Known Exploited Vulnerabilities catalog. Federal agencies faced a December 3 patch deadline; HFS 3.2.1 fixes the issue.</p>
-      <a class="source-link" href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">The Hacker News</a>
+      <h3>OpenAI cuts ties with analytics vendor Mixpanel after breach exposes API user data</h3>
+      <p class="summary">OpenAI disclosed that a security incident at third-party analytics provider Mixpanel exposed some API users' emails, location data and limited usage analytics — not account credentials or API keys, it says. OpenAI has ended its relationship with Mixpanel and opened a wider vendor security review, another reminder that a breach anywhere in the supply chain can reach a company's customers.</p>
+      <a class="source-link" href="https://openai.com/index/mixpanel-incident/" target="_blank" rel="noopener">OpenAI</a>
     </article>
   </section>
 
   <section class="section ai">
     <div class="section-head">
-      <span class="dot"></span>
-      <h2 class="section-title">AI</h2>
-      <span class="section-sub">5 stories</span>
+      <span class="section-emoji">&#129302;</span>
+      <h2>AI</h2>
+      <span class="section-count">5 stories</span>
     </div>
 
     <article class="story">
-      <h3 class="headline">Nvidia unveils Nemotron 4 and an 8-lab coalition to build open frontier models</h3>
-      <p class="summary">At GTC Washington, D.C., Nvidia launched the Nemotron 4 open-model family — starting with Nemotron 4 Super, claimed to generate tokens 5x faster than prior models — and a new Nemotron coalition with Baseten, H Company, Mistral, NAVER, Nous Research and Perplexity contributing training data and infrastructure. The flagship Nemotron 4 Ultra model isn't due until early 2027.</p>
-      <a class="source-link" href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">Nvidia Newsroom</a>
+      <h3>Sen. Sanders declares AI a "national emergency," calls for Congress to act now</h3>
+      <p class="summary">In a Senate floor speech, Bernie Sanders said unchecked AI development poses a threat serious enough to demand immediate congressional action, citing warnings from AI pioneers Geoffrey Hinton and Yoshua Bengio, and renewed his push for legislation banning "superintelligence" development and creating a federal Department of AI. The speech carries no legal force on its own, but it signals mounting political pressure on an industry still moving largely unregulated.</p>
+      <a class="source-link" href="https://www.aljazeera.com/economy/2026/12/2/bernie-sanders-calls-ai-a-national-emergency-urges-bold-action" target="_blank" rel="noopener">Al Jazeera</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">OpenAI brings "dots," its proactive assistant, to ChatGPT Plus worldwide</h3>
-      <p class="summary">OpenAI is rolling out dots — an assistant that learns user preferences and can act before being asked — to Plus, Pro, Business Standard and Business Premium plans globally, on by default for Enterprise. Background activity stays read-only for now, and OpenAI has launched a dedicated Privacy Center to control what the assistant can access.</p>
-      <a class="source-link" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI</a>
+      <h3>YouTube will stop paying subscription royalties on fully AI-generated music</h3>
+      <p class="summary">YouTube is excluding tracks labeled "Fully Gen AI" — songs generated entirely from a text prompt — from the royalty pool that pays human artists out of subscription revenue, though such tracks can still earn ad money. The platform is also rolling out AI-involvement labels on YouTube Music and a tool for artists to flag deceptive AI clones of their voice, as the industry grapples with a flood of synthetic music.</p>
+      <a class="source-link" href="https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/" target="_blank" rel="noopener">YouTube Blog</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">Anthropic to open an applied frontier AI lab in India</h3>
-      <p class="summary">Anthropic announced plans for a new applied AI lab in India, launching in early 2027, that will pair local engineers with government agencies, research institutions and nonprofits on healthcare, agriculture, education and public-services projects — applying existing Claude models rather than training new ones.</p>
-      <a class="source-link" href="https://yourstory.com/2026/12/anthropic-to-set-up-applied-frontier-ai-lab-in-india">YourStory</a>
+      <h3>India's government leads a $27M round for Soket AI, which just open-sourced a 26B-parameter model</h3>
+      <p class="summary">The IndiaAI Mission led a $27 million seed round for Bengaluru startup Soket AI — mostly as free GPU compute and storage rather than cash — timed to the open-weight release of its 26.3-billion-parameter EKA-1 model, built for 22 Indian languages under an Apache 2.0 license. It's an early test of government-subsidized "sovereign AI," though Soket has yet to land a paying customer.</p>
+      <a class="source-link" href="https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/" target="_blank" rel="noopener">TechCrunch</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">Jensen Huang tells Senate he believes Nvidia chips are being smuggled into China</h3>
-      <p class="summary">Testifying before the Senate Banking Committee, Nvidia CEO Jensen Huang acknowledged that systems containing Nvidia chips have reached China through smuggling, while maintaining the company hasn't knowingly diverted restricted technology. The hearing centered on Singapore-based intermediary Megaspeed, and Huang outlined a new "Fleet Intelligence" system meant to help track chip location and detect diversion.</p>
-      <a class="source-link" href="https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways">Al Jazeera</a>
+      <h3>Anthropic pushes back on OpenAI's plan to use training loss as an AI "speed limit"</h3>
+      <p class="summary">Responding to an OpenAI proposal to cap frontier development using pretraining loss as a shared metric, Anthropic's chief science officer Jared Kaplan published Claude's own loss curve but argued loss alone is the wrong yardstick — it misses gains from post-training reinforcement learning, can be gamed, and could push labs toward riskier RL-heavy training to stay under a cap. He proposes a combined measure instead: raw capability, models' ability to evade monitoring, and how much AI is accelerating AI research itself.</p>
+      <a class="source-link" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic</a>
     </article>
 
     <article class="story">
-      <h3 class="headline">Google Labs launches Pillowfort, an AI tool that builds playable games from sketches</h3>
-      <p class="summary">Running on Gemini 4, Pillowfort lets creators build, tweak and export 2D and 3D games without code — sketching or circling directly on a running game to request changes instead of relying solely on text prompts. Finished projects can be shared as playable links or exported as a ZIP; access is currently limited to select markets.</p>
-      <a class="source-link" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/">Google Blog</a>
+      <h3>Vibe-coding startup Anything is shutting down its AI app builder</h3>
+      <p class="summary">A year after reaching a $100 million valuation, San Francisco startup Anything is closing its flagship AI app-building product — the editor shuts off December 11, hosting ends January 4, and users have until March 4 to export their code before it's deleted. The company is steering users toward rival Replit instead, a fresh sign that the crowded "vibe coding" market is starting to consolidate.</p>
+      <a class="source-link" href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/" target="_blank" rel="noopener">TechCrunch</a>
     </article>
   </section>
 
   <footer class="colophon">
-    <p>Compiled automatically each morning from public reporting.</p>
-    <p>Verify critical items against primary sources before acting.</p>
+    <p>Compiled automatically every morning from open reporting.</p>
+    <p>Stories are summarized and linked to their original sources above.</p>
   </footer>
 
 </div>
