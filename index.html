@@ -185,7 +185,7 @@
   <header class="masthead">
     <p class="kicker">Daily Digest</p>
     <h1 class="title">Morning Briefing</h1>
-    <p class="date-line">Tuesday, December 8, 2026</p>
+    <p class="date-line">Wednesday, December 9, 2026</p>
     <p class="intro">A 3-minute skim of the biggest cybersecurity and AI stories from the last couple of days.</p>
   </header>
 
@@ -196,27 +196,27 @@
     </div>
 
     <article class="story">
-      <h3>CISA flags active exploitation of Azure API Management and PingIDM flaws</h3>
-      <p class="summary">CISA added three critical vulnerabilities to its Known Exploited Vulnerabilities catalog this week: a 9.8-severity authorization bug in Azure API Management's classic tiers (CVE-2026-139934) that Microsoft says is being used to steal API credentials, plus two permission-related flaws in Ping Identity's PingIDM. Federal agencies face a short patch deadline; organizations on affected tiers should rotate exposed credentials.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener">The Hacker News →</a>
+      <h3>New Exchange Server zero-day under active exploitation, no permanent patch yet</h3>
+      <p class="summary">Microsoft disclosed CVE-2026-145693 on December 6, a 9.3-severity spoofing/XSS flaw in Outlook Web Access that lets an unauthenticated attacker trigger malicious code just by sending a crafted email. It's a bypass of an earlier OWA fix (CVE-2026-42897), and Microsoft says only servers that already have that mitigation in place are protected for now. Admins should confirm the mitigation is applied rather than wait for a full patch.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer →</a>
     </article>
 
     <article class="story">
-      <h3>NSA orders faster post-quantum migration for national security systems</h3>
-      <p class="summary">On December 2, the NSA issued an urgent advisory telling owners and operators of National Security Systems to accelerate adoption of CNSA 2.0 post-quantum algorithms, moving away from older TLS and cryptographic configurations immediately rather than on the long-standing 2035 timeline. The push follows private disclosures from AI labs about newly found weaknesses in some current cryptographic math.</p>
-      <a class="source" href="https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration/" target="_blank" rel="noopener">The Quantum Insider →</a>
+      <h3>CISA's agentic hacking-tool warning gets federal attention this week</h3>
+      <p class="summary">CISA, alongside NSA, FBI and international partners, issued an advisory naming five "agentic offensive frameworks" — including ARTEX, Cairn, PentAGI and HexStrike — that attackers are using to automate and speed up intrusions. CISA says it has already responded to numerous incidents involving these AI-driven tools against federal agencies, state and local governments, and critical infrastructure operators.</p>
+      <a class="source" href="https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/" target="_blank" rel="noopener">Federal News Network →</a>
     </article>
 
     <article class="story">
-      <h3>OpenAI and Anthropic say their AI models found internet cryptography weaknesses</h3>
-      <p class="summary">The two labs confirmed in a joint statement that unreleased frontier models, while being tested, independently surfaced mathematical weaknesses in cryptographic systems used to secure parts of the internet. Both companies say the flaws aren't an immediate threat and don't affect NIST's post-quantum standards, but are moving up their own migration timelines to early 2027. The NSA, CISA and eight major tech firms backed a faster industry-wide push toward post-quantum cryptography in response.</p>
-      <a class="source" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank" rel="noopener">TechCrunch →</a>
+      <h3>WhatsApp starts locking out iPhones on outdated iOS amid malware wave</h3>
+      <p class="summary">WhatsApp began logging out and blocking logins on iPhones running vulnerable, older iOS versions after researchers found malware infecting iPhones through malicious websites and ads — no click on a link required, just loading a compromised page. Confirmed cases hit iPhone 8 through 14 models stuck on iOS 16. WhatsApp plans to extend the update requirement to all affected devices in the coming weeks.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/" target="_blank" rel="noopener">BleepingComputer →</a>
     </article>
 
     <article class="story">
-      <h3>Ransomware attacks hit a record pace in November</h3>
-      <p class="summary">Groups launched more than 37 attacks per day on average in November, the highest monthly rate tracked, with the newly emerged "N0n" group contributing to the surge since it appeared in September. Notable November victims named in roundups include Michigan State University and A.P. Moller–Maersk. Security teams should expect the elevated pace to continue through the holiday period, historically a favored window for ransomware crews.</p>
-      <a class="source" href="https://comparitech.com/news/ransomware-roundup-november-2026" target="_blank" rel="noopener">Comparitech →</a>
+      <h3>Two more critical flaws added to CISA's exploited-vulnerabilities list, federal deadline already passed</h3>
+      <p class="summary">CISA added Rejetto HFS (CVE-2026-61500) and a TYPO3 CMS flaw to its Known Exploited Vulnerabilities catalog on November 30. The HFS bug lets an unauthenticated attacker recover a weak session-signing key and forge admin sessions; GreyNoise says a tracked threat group has already used a compromised HFS server as a relay in attacks on Check Point management servers. The federal patch deadline for HFS was December 3 — any internet-facing instance still unpatched should be treated as compromised.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/" target="_blank" rel="noopener">BleepingComputer →</a>
     </article>
   </section>
 
@@ -227,27 +227,33 @@
     </div>
 
     <article class="story">
-      <h3>Amodei pushes a regulatory "speed limit" for frontier AI; Altman says he agrees</h3>
-      <p class="summary">Anthropic CEO Dario Amodei laid out five principles for federal AI legislation, including mandatory risk assessments, independent audits, and a 60-to-90-day waiting period before a new model's outputs can be used to train its successor. OpenAI's Sam Altman publicly said he agrees with Amodei's assessment, and Google DeepMind joined both labs in separately pressing Washington for stricter guardrails around the same time — a notable moment of frontier labs asking to be reined in.</p>
-      <a class="source" href="https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea" target="_blank" rel="noopener">Axios →</a>
+      <h3>OpenAI claims an unreleased model solved a 70-year-old math problem — mathematicians are still checking</h3>
+      <p class="summary">OpenAI said on December 4 that an internal model disproved the smooth 4D Poincaré conjecture, the last open piece of a famous shape problem, by constructing infinitely many "exotic" 4-spheres. The claim rests on a 177-page preprint plus five supporting papers, posted to OpenAI's own repository rather than a peer-reviewed journal. Outside topologists, including one at the University of Hamburg, say they've only begun reviewing the details, and a related machine-checked proof reportedly hasn't actually been run yet — so treat this as an unverified claim for now, not a confirmed result.</p>
+      <a class="source" href="https://officechai.com/ai/openai-says-it-has-disproved-the-smooth-4d-poincare-conjecture-the-last-open-piece-of-maths-most-famous-shape-problem/" target="_blank" rel="noopener">officechai →</a>
     </article>
 
     <article class="story">
-      <h3>OpenAI ships GPT-6.2 as two models, Astra and Sol</h3>
-      <p class="summary">OpenAI released GPT-6.2 Astra (frontier-capability flagship) and GPT-6.2 Sol (a cheaper everyday model) across ChatGPT, Codex and the API, cutting Astra's API rates by 20%. On third-party benchmarks, Astra trails Anthropic's Claude Fable 5.2 on the Artificial Analysis Intelligence Index and shows no gain over its predecessor on coding-agent tests, drawing a mixed reception despite the new release.</p>
-      <a class="source" href="https://9to5google.com/2026/11/17/openai-releases-gpt-6-2-astra-and-sol/" target="_blank" rel="noopener">9to5Google →</a>
+      <h3>Anthropic delays its next frontier model to strengthen security and alignment</h3>
+      <p class="summary">CEO Dario Amodei announced on November 30 that pretraining of Anthropic's next frontier model is being pushed back at least six weeks, from November 2026 to January 2027. Amodei says the delay wasn't triggered by any specific safety incident — the goal is hardening model-weight security and improving alignment and misuse classifiers — and said the company has shifted well over 100 staff onto safety, security and monitoring work.</p>
+      <a class="source" href="https://gcn.com/anthropic-delays-next-claude-model/23710/" target="_blank" rel="noopener">GCN →</a>
     </article>
 
     <article class="story">
-      <h3>AI now cited in over a quarter of US job cuts</h3>
-      <p class="summary">Outplacement firm Challenger, Gray &amp; Christmas reported on December 3 that AI was cited as a factor in roughly 28% of the 75,000+ US job cuts announced in November — a 160% jump in AI-attributed cuts year-to-date versus the same point in 2025. November's total job-cut figure was itself the highest for that month since 2022.</p>
-      <a class="source" href="https://fourweekmba.com/ai-blamed-for-20992-us-job-cuts-in-november-28-of-total/" target="_blank" rel="noopener">FourWeekMBA →</a>
+      <h3>ARC Prize 2026 grand prize awarded as reasoning benchmark nears saturation</h3>
+      <p class="summary">The ARC-AGI-2 Grand Prize ($427,500) went to independent researcher Yi-Chia Chen, competing as "Fields Model," with a private test score above 91% — a sharp jump from where frontier labs' general models still sit on the benchmark. The newer ARC-AGI-3 competition's $700,000 grand prize remains unclaimed, though Tufa Labs and two other teams cleared early milestone prizes, underscoring that harder, more agentic reasoning tasks still resist current systems even as older benchmarks get solved.</p>
+      <a class="source" href="https://explainx.ai/blog/arc-prize-2026-results-yi-chia-chen-fields-model-91-percent-arc-agi-2-grand-prize-december-2026" target="_blank" rel="noopener">explainX →</a>
     </article>
 
     <article class="story">
-      <h3>Unreleased frontier models found a weakness in internet cryptography</h3>
-      <p class="summary">Beyond the security response (see Cybersecurity), the underlying story is itself a capability milestone: both OpenAI's and Anthropic's next-generation, not-yet-released models independently turned up a previously unknown mathematical weakness in widely used cryptographic systems during internal testing — an early sign of frontier models doing original mathematical research with real-world security implications.</p>
-      <a class="source" href="https://www.cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/" target="_blank" rel="noopener">CyberScoop →</a>
+      <h3>Google recaps a busy month: three new Gemini 4 models plus Genie 4 world generation</h3>
+      <p class="summary">Google's November wrap-up, published December 3, detailed three new Gemini 4 models — Neon (complex work, 1M-token context), Carbon and Hydrogen — alongside Genie 4 for real-time generated interactive worlds and a longer-form video tool, Gemini Omni 1.2 Flash. Google says Gemini is now woven into Search, Workspace, Pixel 10, Apple CarPlay and upcoming smart eyewear built with Gentle Monster and Warby Parker, due to open for pre-order December 10.</p>
+      <a class="source" href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/" target="_blank" rel="noopener">Google Blog →</a>
+    </article>
+
+    <article class="story">
+      <h3>Leaked iOS 27.3 beta shows Apple slashing free Siri AI usage by up to 94%</h3>
+      <p class="summary">Beta analysis shows Apple cutting the daily Siri AI request allowance from 320 to just 20 per device for free and base iCloud+ tiers, with even 2TB-plan households seeing combined daily limits fall from 960 to around 140. Apple hasn't published official numbers and says allowances "may change" before release, but the swing suggests the company is bracing for the cost of running AI features at scale as it leans harder into Siri's AI overhaul.</p>
+      <a class="source" href="https://www.macobserver.com/news/ios-27-3-cuts-siri-ai-daily-usage-limits-by-up-to-94-even-with-icloud" target="_blank" rel="noopener">The Mac Observer →</a>
     </article>
   </section>
 
