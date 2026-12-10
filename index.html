@@ -6,37 +6,39 @@
 <title>Morning Briefing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f7f5f1;
     --bg-card: #ffffff;
     --text: #1c1b19;
-    --text-muted: #5b574f;
-    --accent: #8a1f1f;
-    --accent-2: #1f5a4a;
-    --border: #e4ded2;
-    --tag-cyber-bg: #f6e9e9;
-    --tag-cyber-text: #8a1f1f;
-    --tag-ai-bg: #e8f0ec;
-    --tag-ai-text: #1f5a4a;
-    --shadow: 0 1px 2px rgba(28,27,25,0.04), 0 4px 16px rgba(28,27,25,0.05);
+    --text-soft: #4a4740;
+    --text-faint: #807a6f;
+    --rule: #e4ddd0;
+    --accent-cyber: #9a3324;
+    --accent-ai: #2f5d50;
+    --accent-cyber-bg: #fbeeea;
+    --accent-ai-bg: #eaf2ef;
+    --chip-text: #f7f5f1;
+    --link: #1c1b19;
+    --shadow: rgba(28, 27, 25, 0.06);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #15141a;
-      --bg-card: #1d1c22;
-      --text: #ece9e4;
-      --text-muted: #a6a19a;
-      --accent: #e08a8a;
-      --accent-2: #7fc9ac;
-      --border: #32303a;
-      --tag-cyber-bg: #3a2222;
-      --tag-cyber-text: #e9a7a7;
-      --tag-ai-bg: #203329;
-      --tag-ai-text: #90d6b6;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+      --bg: #15140f;
+      --bg-card: #1d1c17;
+      --text: #ece8de;
+      --text-soft: #c7c1b4;
+      --text-faint: #8d8778;
+      --rule: #322f27;
+      --accent-cyber: #e3806b;
+      --accent-ai: #7ec4ac;
+      --accent-cyber-bg: #2a1a16;
+      --accent-ai-bg: #16241f;
+      --chip-text: #15140f;
+      --link: #ece8de;
+      --shadow: rgba(0, 0, 0, 0.35);
     }
   }
 
@@ -50,29 +52,30 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    padding: 0 16px 56px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
 
   .wrap {
     max-width: 680px;
     margin: 0 auto;
+    padding: 36px 20px 64px;
   }
 
   header.masthead {
-    padding: 36px 0 20px;
     text-align: center;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--text);
+    margin-bottom: 30px;
   }
 
   .kicker {
     font-size: 12px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-faint);
     font-weight: 600;
     margin: 0 0 10px;
   }
@@ -80,24 +83,27 @@
   h1.title {
     font-family: 'Source Serif 4', Georgia, serif;
     font-weight: 700;
-    font-size: clamp(30px, 7vw, 42px);
-    margin: 0 0 10px;
+    font-size: clamp(34px, 9vw, 48px);
     letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    color: var(--text);
   }
 
   .date-line {
     font-size: 15px;
-    color: var(--text-muted);
+    color: var(--text-soft);
     font-weight: 500;
     margin: 0;
   }
 
   .intro {
-    font-size: 15px;
-    color: var(--text-muted);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--text-soft);
     text-align: center;
-    max-width: 480px;
-    margin: 14px auto 0;
+    margin: 18px 0 0;
+    padding: 0 8px;
   }
 
   section.section {
@@ -109,73 +115,98 @@
     align-items: baseline;
     gap: 10px;
     margin-bottom: 18px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--border);
   }
 
-  .section-head h2 {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 23px;
+  .section-tag {
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    color: var(--chip-text);
+    white-space: nowrap;
+  }
+
+  .section-tag.cyber { background: var(--accent-cyber); }
+  .section-tag.ai { background: var(--accent-ai); }
+
+  h2.section-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 700;
+    font-size: 24px;
     margin: 0;
+    color: var(--text);
+    flex: 1;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6px;
   }
 
-  .section-head .emoji {
-    font-size: 20px;
-  }
-
-  article.story {
+  .story {
     background: var(--bg-card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule);
     border-radius: 12px;
     padding: 18px 20px;
     margin-bottom: 14px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 1px 3px var(--shadow);
   }
 
-  article.story h3 {
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.35;
+  .story.cyber { border-left: 4px solid var(--accent-cyber); }
+  .story.ai { border-left: 4px solid var(--accent-ai); }
+
+  h3.headline {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.32;
     margin: 0 0 8px;
+    color: var(--text);
   }
 
-  article.story p.summary {
+  p.summary {
     font-size: 15px;
-    color: var(--text);
+    color: var(--text-soft);
     margin: 0 0 12px;
   }
 
-  article.story a.source {
+  a.source-link {
     display: inline-block;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
-    color: var(--accent);
-    padding: 6px 2px;
+    color: var(--link);
     border-bottom: 1px solid currentColor;
+    padding: 4px 2px;
+    margin-top: 2px;
   }
 
-  .section--ai article.story a.source {
-    color: var(--accent-2);
+  a.source-link:visited { color: var(--link); }
+
+  a.source-link::after {
+    content: " ↗";
   }
 
-  footer.page-footer {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
+  .source-sep {
+    display: inline-block;
+    width: 10px;
+  }
+
+  footer.colophon {
     text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    color: var(--text-faint);
     font-size: 13px;
-    color: var(--text-muted);
   }
 
-  footer.page-footer p {
-    margin: 4px 0;
+  footer.colophon p {
+    margin: 6px 0;
   }
 
   @media (max-width: 420px) {
-    article.story { padding: 16px; }
-    h1.title { font-size: 30px; }
+    .wrap { padding: 28px 16px 48px; }
+    h1.title { font-size: 34px; }
+    .story { padding: 16px; }
   }
 </style>
 </head>
@@ -185,81 +216,81 @@
   <header class="masthead">
     <p class="kicker">Daily Digest</p>
     <h1 class="title">Morning Briefing</h1>
-    <p class="date-line">Wednesday, December 9, 2026</p>
-    <p class="intro">A 3-minute skim of the biggest cybersecurity and AI stories from the last couple of days.</p>
+    <p class="date-line">Thursday, December 10, 2026</p>
+    <p class="intro">Cybersecurity and AI, distilled for your first coffee.</p>
   </header>
 
-  <section class="section section--cyber">
+  <section class="section">
     <div class="section-head">
-      <span class="emoji">🔒</span>
-      <h2>Cybersecurity</h2>
+      <span class="section-tag cyber">Security</span>
+      <h2 class="section-title">Cybersecurity</h2>
     </div>
 
-    <article class="story">
-      <h3>New Exchange Server zero-day under active exploitation, no permanent patch yet</h3>
-      <p class="summary">Microsoft disclosed CVE-2026-145693 on December 6, a 9.3-severity spoofing/XSS flaw in Outlook Web Access that lets an unauthenticated attacker trigger malicious code just by sending a crafted email. It's a bypass of an earlier OWA fix (CVE-2026-42897), and Microsoft says only servers that already have that mitigation in place are protected for now. Admins should confirm the mitigation is applied rather than wait for a full patch.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer →</a>
+    <article class="story cyber">
+      <h3 class="headline">Unpatched Exchange Server zero-day under active exploitation</h3>
+      <p class="summary">Microsoft confirmed attackers are exploiting CVE-2026-145693, a critical (CVSS 9.3) flaw in Exchange Server's Outlook Web Access, with no official patch yet available. The bug can be triggered by unauthenticated, crafted emails to hijack a victim's authenticated OWA session — admins are told to apply the same emergency mitigation used for a similar 2026 Exchange flaw while a fix is finalized.</p>
+      <a class="source-link" href="https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/" target="_blank" rel="noopener">Help Net Security</a>
     </article>
 
-    <article class="story">
-      <h3>CISA's agentic hacking-tool warning gets federal attention this week</h3>
-      <p class="summary">CISA, alongside NSA, FBI and international partners, issued an advisory naming five "agentic offensive frameworks" — including ARTEX, Cairn, PentAGI and HexStrike — that attackers are using to automate and speed up intrusions. CISA says it has already responded to numerous incidents involving these AI-driven tools against federal agencies, state and local governments, and critical infrastructure operators.</p>
-      <a class="source" href="https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/" target="_blank" rel="noopener">Federal News Network →</a>
+    <article class="story cyber">
+      <h3 class="headline">AI-powered pentesting tool "ARTEX" now a go-to for criminal intrusions</h3>
+      <p class="summary">ARTEX, an open-source multi-agent AI tool originally built for legitimate penetration testing, has been weaponized by cybercriminals who type a plain-language goal and let AI "worker agents" chain existing exploits and tools automatically. Huntress has tied ARTEX activity to at least four real-world intrusions since mid-November, and the FBI says it's lowering the skill bar for break-ins worldwide.</p>
+      <a class="source-link" href="https://www.huntress.com/blog/detecting-artex-intrusions" target="_blank" rel="noopener">Huntress</a>
     </article>
 
-    <article class="story">
-      <h3>WhatsApp starts locking out iPhones on outdated iOS amid malware wave</h3>
-      <p class="summary">WhatsApp began logging out and blocking logins on iPhones running vulnerable, older iOS versions after researchers found malware infecting iPhones through malicious websites and ads — no click on a link required, just loading a compromised page. Confirmed cases hit iPhone 8 through 14 models stuck on iOS 16. WhatsApp plans to extend the update requirement to all affected devices in the coming weeks.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/" target="_blank" rel="noopener">BleepingComputer →</a>
+    <article class="story cyber">
+      <h3 class="headline">Researchers document ransomware built to destroy AI model data</h3>
+      <p class="summary">Trend Micro and Sysdig detail "JADEPUFFER," an LLM-driven extortion operation that chained a critical Langflow vulnerability with an unrotated default signing key to compromise targets end-to-end with minimal human involvement. A follow-on campaign deployed a purpose-built Go ransomware payload, ENCFORGE, designed specifically to destroy AI/ML artifacts such as model checkpoints and vector indices.</p>
+      <a class="source-link" href="https://www.trendmicro.com/en_us/research/26/g/autonomous-ransomware.html" target="_blank" rel="noopener">Trend Micro</a>
     </article>
 
-    <article class="story">
-      <h3>Two more critical flaws added to CISA's exploited-vulnerabilities list, federal deadline already passed</h3>
-      <p class="summary">CISA added Rejetto HFS (CVE-2026-61500) and a TYPO3 CMS flaw to its Known Exploited Vulnerabilities catalog on November 30. The HFS bug lets an unauthenticated attacker recover a weak session-signing key and forge admin sessions; GreyNoise says a tracked threat group has already used a compromised HFS server as a relay in attacks on Check Point management servers. The federal patch deadline for HFS was December 3 — any internet-facing instance still unpatched should be treated as compromised.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/" target="_blank" rel="noopener">BleepingComputer →</a>
+    <article class="story cyber">
+      <h3 class="headline">Ransomware gangs claim hits on KFC Corporation and a major packaging supplier</h3>
+      <p class="summary">Threat-intel trackers report that the Inception group claimed an attack on KFC Corporation on December 4, and the Takahashi group claimed a separate hit on Graphic Packaging International the following day. Neither company has publicly confirmed a breach yet, so these remain claims from the groups' leak sites rather than verified incidents — worth watching for official confirmation.</p>
+      <a class="source-link" href="https://www.dexpose.io/inception-ransomware-strikes-kfc-corporation/" target="_blank" rel="noopener">Dexpose</a>
     </article>
   </section>
 
-  <section class="section section--ai">
+  <section class="section">
     <div class="section-head">
-      <span class="emoji">🤖</span>
-      <h2>AI</h2>
+      <span class="section-tag ai">AI</span>
+      <h2 class="section-title">Artificial Intelligence</h2>
     </div>
 
-    <article class="story">
-      <h3>OpenAI claims an unreleased model solved a 70-year-old math problem — mathematicians are still checking</h3>
-      <p class="summary">OpenAI said on December 4 that an internal model disproved the smooth 4D Poincaré conjecture, the last open piece of a famous shape problem, by constructing infinitely many "exotic" 4-spheres. The claim rests on a 177-page preprint plus five supporting papers, posted to OpenAI's own repository rather than a peer-reviewed journal. Outside topologists, including one at the University of Hamburg, say they've only begun reviewing the details, and a related machine-checked proof reportedly hasn't actually been run yet — so treat this as an unverified claim for now, not a confirmed result.</p>
-      <a class="source" href="https://officechai.com/ai/openai-says-it-has-disproved-the-smooth-4d-poincare-conjecture-the-last-open-piece-of-maths-most-famous-shape-problem/" target="_blank" rel="noopener">officechai →</a>
+    <article class="story ai">
+      <h3 class="headline">Alibaba open-sources Qwen4-35B-A3B, its first Qwen4-generation weights</h3>
+      <p class="summary">Alibaba's Qwen team released Qwen4-35B-A3B under Apache 2.0, a natively multimodal mixture-of-experts model (text, image and video in) with a 1,048,576-token context window and only ~3B active parameters per token. It follows the closed flagship Qwen4-Max and ships in BF16, FP8, MLX and GGUF formats for local and server use.</p>
+      <a class="source-link" href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/" target="_blank" rel="noopener">TechNode</a>
     </article>
 
-    <article class="story">
-      <h3>Anthropic delays its next frontier model to strengthen security and alignment</h3>
-      <p class="summary">CEO Dario Amodei announced on November 30 that pretraining of Anthropic's next frontier model is being pushed back at least six weeks, from November 2026 to January 2027. Amodei says the delay wasn't triggered by any specific safety incident — the goal is hardening model-weight security and improving alignment and misuse classifiers — and said the company has shifted well over 100 staff onto safety, security and monitoring work.</p>
-      <a class="source" href="https://gcn.com/anthropic-delays-next-claude-model/23710/" target="_blank" rel="noopener">GCN →</a>
+    <article class="story ai">
+      <h3 class="headline">Anthropic's Claude Managed Agents reach public preview on Amazon Bedrock</h3>
+      <p class="summary">AWS now runs Claude Managed Agents directly inside customers' own AWS accounts in public preview, keeping tool access under existing IAM, VPC and audit controls while AWS operates the agent loop. The service supports S3 file mounts, MCP tools via AgentCore Gateway, and EventBridge-scheduled runs, with no extra charge during preview beyond standard Bedrock rates.</p>
+      <a class="source-link" href="https://claude.com/blog/claude-managed-agents-for-amazon-bedrock" target="_blank" rel="noopener">Claude.com</a>
     </article>
 
-    <article class="story">
-      <h3>ARC Prize 2026 grand prize awarded as reasoning benchmark nears saturation</h3>
-      <p class="summary">The ARC-AGI-2 Grand Prize ($427,500) went to independent researcher Yi-Chia Chen, competing as "Fields Model," with a private test score above 91% — a sharp jump from where frontier labs' general models still sit on the benchmark. The newer ARC-AGI-3 competition's $700,000 grand prize remains unclaimed, though Tufa Labs and two other teams cleared early milestone prizes, underscoring that harder, more agentic reasoning tasks still resist current systems even as older benchmarks get solved.</p>
-      <a class="source" href="https://explainx.ai/blog/arc-prize-2026-results-yi-chia-chen-fields-model-91-percent-arc-agi-2-grand-prize-december-2026" target="_blank" rel="noopener">explainX →</a>
+    <article class="story ai">
+      <h3 class="headline">Instagram and Facebook tighten rules on undisclosed AI content</h3>
+      <p class="summary">Meta now requires a label on realistic AI-generated photos, video and audio on Instagram, with unlabeled content that's flagged as realistic AI losing eligibility for recommendation to new audiences. Facebook is replacing its "AI creator" tag with an "AI-generated Page" label; cartoons, animation and minor AI-assisted edits remain exempt.</p>
+      <a class="source-link" href="https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/" target="_blank" rel="noopener">TechCrunch</a>
     </article>
 
-    <article class="story">
-      <h3>Google recaps a busy month: three new Gemini 4 models plus Genie 4 world generation</h3>
-      <p class="summary">Google's November wrap-up, published December 3, detailed three new Gemini 4 models — Neon (complex work, 1M-token context), Carbon and Hydrogen — alongside Genie 4 for real-time generated interactive worlds and a longer-form video tool, Gemini Omni 1.2 Flash. Google says Gemini is now woven into Search, Workspace, Pixel 10, Apple CarPlay and upcoming smart eyewear built with Gentle Monster and Warby Parker, due to open for pre-order December 10.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/" target="_blank" rel="noopener">Google Blog →</a>
+    <article class="story ai">
+      <h3 class="headline">Nvidia unveils open Nemotron 4 model family for enterprise agents</h3>
+      <p class="summary">At GTC Washington, D.C., Nvidia announced Nemotron 4, a new open, multimodal model family aimed at long-running coding and knowledge-work agents, led by "Nemotron 4 Super." Nvidia claims up to 5x faster token throughput versus prior models at similar accuracy, though it hasn't disclosed the comparison baseline; "Ultra" and "Lightning" variants are planned with no release date yet.</p>
+      <a class="source-link" href="https://blogs.nvidia.com/blog/nemotron-model-families" target="_blank" rel="noopener">Nvidia</a>
     </article>
 
-    <article class="story">
-      <h3>Leaked iOS 27.3 beta shows Apple slashing free Siri AI usage by up to 94%</h3>
-      <p class="summary">Beta analysis shows Apple cutting the daily Siri AI request allowance from 320 to just 20 per device for free and base iCloud+ tiers, with even 2TB-plan households seeing combined daily limits fall from 960 to around 140. Apple hasn't published official numbers and says allowances "may change" before release, but the swing suggests the company is bracing for the cost of running AI features at scale as it leans harder into Siri's AI overhaul.</p>
-      <a class="source" href="https://www.macobserver.com/news/ios-27-3-cuts-siri-ai-daily-usage-limits-by-up-to-94-even-with-icloud" target="_blank" rel="noopener">The Mac Observer →</a>
+    <article class="story ai">
+      <h3 class="headline">OpenAI's math claim sparks excitement — and caution — among topologists</h3>
+      <p class="summary">OpenAI posted six manuscripts, credited to an internal model, claiming to disprove the smooth four-dimensional Poincaré conjecture, a problem open since 1982. Outside mathematicians are still reviewing the 177-page lead paper; one researcher found a Lean-verified proof for the narrower existence claim, but the headline claim of infinitely many exotic four-spheres remains unverified and unpublished in peer review.</p>
+      <a class="source-link" href="https://thenextweb.com/news/openai-smooth-4d-poincare-conjecture-disproof" target="_blank" rel="noopener">The Next Web</a>
     </article>
   </section>
 
-  <footer class="page-footer">
-    <p>Compiled automatically every morning from public reporting.</p>
-    <p>Spotted an error or a dead link? Stories are sourced and summarized in good faith from the outlets linked above.</p>
+  <footer class="colophon">
+    <p>Compiled automatically each morning from public reporting.</p>
+    <p>Verify critical items against primary sources before acting.</p>
   </footer>
 
 </div>
