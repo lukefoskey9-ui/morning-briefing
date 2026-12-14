@@ -28,26 +28,30 @@
     :root {
       --bg: #15140f;
       --bg-card: #1d1c17;
-      --text: #efece3;
-      --text-soft: #c7c1b3;
-      --text-faint: #8d8778;
-      --rule: #342f26;
-      --accent-cyber: #e2796a;
-      --accent-ai: #7fbfa8;
-      --accent-cyber-bg: #2a1b17;
-      --accent-ai-bg: #16241f;
+      --text: #f0ece2;
+      --text-soft: #c9c3b6;
+      --text-faint: #8d867a;
+      --rule: #322f27;
+      --accent-cyber: #e2766a;
+      --accent-ai: #6fbfa8;
+      --accent-cyber-bg: #2a1d1a;
+      --accent-ai-bg: #182420;
       --chip-text: #15140f;
-      --link: #efece3;
-      --shadow: rgba(0, 0, 0, 0.3);
+      --link: #f0ece2;
+      --shadow: rgba(0, 0, 0, 0.35);
     }
   }
 
   * { box-sizing: border-box; }
 
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
     background: var(--bg);
     color: var(--text);
+  }
+
+  body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -66,17 +70,19 @@
 
   .kicker {
     font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-faint);
-    font-weight: 600;
+    margin: 0 0 10px;
   }
 
   h1.title {
     font-family: "Source Serif 4", Georgia, serif;
     font-weight: 700;
-    font-size: 40px;
-    margin: 8px 0 10px;
+    font-size: 38px;
+    line-height: 1.1;
+    margin: 0 0 12px;
     letter-spacing: -0.01em;
   }
 
@@ -84,16 +90,17 @@
     font-size: 15px;
     color: var(--text-soft);
     font-weight: 500;
+    margin: 0;
   }
 
-  .masthead-rule {
-    height: 1px;
-    background: var(--rule);
-    margin-top: 24px;
+  .rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 28px 0 32px;
   }
 
   section.section {
-    margin-top: 40px;
+    margin-bottom: 40px;
   }
 
   .section-head {
@@ -104,78 +111,87 @@
   }
 
   .section-chip {
-    font-family: "Inter", sans-serif;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 5px 11px;
-    border-radius: 999px;
+    padding: 5px 10px;
+    border-radius: 5px;
     color: var(--chip-text);
   }
 
-  .chip-cyber { background: var(--accent-cyber); }
-  .chip-ai { background: var(--accent-ai); }
+  .section-chip.cyber { background: var(--accent-cyber); }
+  .section-chip.ai { background: var(--accent-ai); }
 
-  .section-title {
+  .section-head h2 {
     font-family: "Source Serif 4", Georgia, serif;
-    font-size: 23px;
-    font-weight: 700;
+    font-size: 22px;
+    font-weight: 600;
     margin: 0;
   }
 
-  .card {
+  article.story {
     background: var(--bg-card);
     border: 1px solid var(--rule);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 18px 20px;
     margin-bottom: 14px;
-    box-shadow: 0 1px 3px var(--shadow);
+    box-shadow: 0 1px 2px var(--shadow);
   }
 
-  .card.cyber { border-left: 4px solid var(--accent-cyber); }
-  .card.ai { border-left: 4px solid var(--accent-ai); }
-
-  .card h3 {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 18px;
-    line-height: 1.32;
-    margin: 0 0 8px;
+  article.story h3 {
+    font-size: 16.5px;
     font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 8px;
   }
 
-  .card p {
-    margin: 0 0 12px;
-    font-size: 15px;
+  article.story h3 .bar.cyber { color: var(--accent-cyber); }
+  article.story h3 .bar.ai { color: var(--accent-ai); }
+
+  article.story p.summary {
+    font-size: 14.5px;
     color: var(--text-soft);
+    margin: 0 0 10px;
+    line-height: 1.55;
   }
 
-  .card a.source {
+  article.story a.source {
     display: inline-block;
     font-size: 13px;
     font-weight: 600;
     color: var(--link);
     text-decoration: none;
-    border-bottom: 1px solid currentColor;
+    border-bottom: 1px solid var(--rule);
     padding: 4px 0;
-    opacity: 0.75;
   }
 
-  .card a.source:hover { opacity: 1; }
+  article.story a.source:hover,
+  article.story a.source:focus {
+    border-bottom-color: currentColor;
+  }
+
+  article.story a.source::after {
+    content: " \2192";
+  }
 
   footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid var(--rule);
     text-align: center;
-    font-size: 13px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  footer p {
+    font-size: 12.5px;
     color: var(--text-faint);
+    margin: 4px 0;
   }
 
   @media (max-width: 420px) {
-    h1.title { font-size: 32px; }
+    h1.title { font-size: 31px; }
     .wrap { padding: 28px 16px 48px; }
-    .card { padding: 16px 16px; }
+    article.story { padding: 16px; }
   }
 </style>
 </head>
@@ -183,94 +199,96 @@
 <div class="wrap">
 
   <header class="masthead">
-    <div class="kicker">Morning Briefing</div>
-    <h1 class="title">Today's Digest</h1>
-    <div class="date-line">Sunday, December 13, 2026</div>
-    <div class="masthead-rule"></div>
+    <p class="kicker">Morning Briefing</p>
+    <h1 class="title">Cyber &amp; AI, in 3 minutes</h1>
+    <p class="date-line">Monday, December 14, 2026</p>
   </header>
 
-  <section class="section">
+  <hr class="rule">
+
+  <section class="section" aria-labelledby="cyber-heading">
     <div class="section-head">
-      <span class="section-chip chip-cyber">Cyber</span>
-      <h2 class="section-title">Cybersecurity</h2>
+      <span class="section-chip cyber">Cyber</span>
+      <h2 id="cyber-heading">Cybersecurity</h2>
     </div>
 
-    <div class="card cyber">
-      <h3>Exchange OWA zero-day still has no permanent patch</h3>
-      <p>Microsoft confirmed active exploitation of CVE-2026-145693, a spoofing flaw in Outlook Web Access on self-managed Exchange servers (CVSS 9.3). Exchange Online is unaffected, and Microsoft is reusing the mitigation from an earlier OWA bug while a full fix is still in development.</p>
-      <a class="source" href="https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/" target="_blank" rel="noopener">helpnetsecurity.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar cyber">&#9632;</span> Microsoft rushes emergency patch for actively exploited IIS flaw</h3>
+      <p class="summary">Microsoft shipped an out-of-band update on December 10 for CVE-2026-105519, a critical IIS path-equivalence bug that can allow access-restriction bypass or remote code execution. Huntress says attacks have already hit over 3,000 servers across more than 2,700 organizations; patched systems aren't protected until they reboot.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/">BleepingComputer</a>
+    </article>
 
-    <div class="card cyber">
-      <h3>CISA adds five flaws to its Known Exploited Vulnerabilities catalog</h3>
-      <p>The December 9 batch covers a WhatsApp input-validation bug, a Linux kernel BPF race condition, a Cisco Secure Email Gateway code-evaluation flaw, a critical .NET Framework code-injection bug nicknamed "NemesIIS" (CVSS 9.8), and an SSRF flaw in F5 AI Guardrails. Federal agencies face patch deadlines of December 12 and 23.</p>
-      <a class="source" href="https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">securityaffairs.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar cyber">&#9632;</span> "NemesIIS" ASP.NET flaw under mass exploitation, ransomware following</h3>
+      <p class="summary">CVE-2026-142748, a CVSS 9.8 unauthenticated code-injection bug in classic ASP.NET on .NET Framework 3.5–4.8.1, is being exploited within hours of disclosure. Attackers are stealing ASP.NET machine keys and, in some cases, deploying Mallox ransomware; CISA has added it to its Known Exploited Vulnerabilities catalog.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">The Hacker News</a>
+    </article>
 
-    <div class="card cyber">
-      <h3>Critical TeamCity flaw hijacked within a day of disclosure</h3>
-      <p>CVE-2026-136858 (CVSS 9.1) lets an unauthenticated attacker impersonate a legitimate TeamCity build agent, opening the door to CI/CD pipeline and credential theft. Exploitation attempts began roughly a day after JetBrains disclosed the bug; it was added to CISA's KEV catalog on December 10. Patched versions: 2026.1.7, 2026.2.3, and 2026.3.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents" target="_blank" rel="noopener">bleepingcomputer.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar cyber">&#9632;</span> Citrix patches six critical NetScaler flaws</h3>
+      <p class="summary">Citrix disclosed 14 vulnerabilities across NetScaler ADC, Gateway and Console on December 10–11, six of them critical (up to CVSS 9.4), including an SVM authentication bypass and memory-overflow bugs that can enable denial of service or RCE. No workaround exists beyond patching; cloud-managed instances were updated automatically.</p>
+      <a class="source" href="https://orca.security/resources/blog/six-critical-citrix-netscaler-vulnerabilities-enable-unauthenticated-rce-and-authentication-bypass/">Orca Security</a>
+    </article>
 
-    <div class="card cyber">
-      <h3>WhatsApp forces an iOS update after malware hit older iPhones</h3>
-      <p>WhatsApp is pushing iPhone users on older iOS versions to update after malware was found infecting devices that hadn't kept current, part of this week's wider wave of mobile-targeted exploitation covered in The Hacker News' weekly recap.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" target="_blank" rel="noopener">thehackernews.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar cyber">&#9632;</span> Malicious Chrome extension quietly rewrites bank transfers</h3>
+      <p class="summary">Researchers detailed "WalletLink," a fraud kit distributed as a browser extension — sometimes pushed via Windows malware abusing Chrome enterprise policy to look IT-approved — that silently swaps the recipient and amount on outgoing bank transfers across at least 14 targeted banking apps.</p>
+      <a class="source" href="https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers">Malwarebytes</a>
+    </article>
 
-    <div class="card cyber">
-      <h3>December Patch Tuesday: Ivanti, Jira and NGINX under active attack</h3>
-      <p>Alongside the usual vendor fixes, this month's round-up flags active exploitation of a critical SQL injection in Ivanti Endpoint Manager (CVE-2026-121653), a path traversal bug in Atlassian Jira Data Center (CVE-2026-21606), and a heap buffer overflow in NGINX's HTTP/2 handling (CVE-2026-123007). Prioritize patching if you run any of these.</p>
-      <a class="source" href="https://www.action1.com/patch-tuesday/vulnerability-digest-december-2026-third-party-updates/" target="_blank" rel="noopener">action1.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar cyber">&#9632;</span> Ivanti Endpoint Manager SQL injection actively exploited</h3>
+      <p class="summary">A critical SQL injection flaw (CVE-2026-121653) in Ivanti Endpoint Manager's Core component is being exploited in the wild, per this week's vulnerability digest. Organizations running on-prem EPM should prioritize patching given confirmed active attacks.</p>
+      <a class="source" href="https://www.action1.com/patch-tuesday/vulnerability-digest-december-2026-third-party-updates/">Action1</a>
+    </article>
+
+    <article class="story">
+      <h3><span class="bar cyber">&#9632;</span> Exchange Server spoofing flaw exploited with no patch yet</h3>
+      <p class="summary">CVE-2026-145693, a CVSS 9.3 stored-XSS/spoofing vulnerability in Exchange Server, is listed as actively exploited with functional exploit code circulating and no vendor fix currently available. Federal agencies face a December 10 KEV remediation deadline; admins elsewhere should watch for mitigation guidance.</p>
+      <a class="source" href="https://www.opswat.com/blog/patch-tuesday-shipped-1-329-fixes-the-month-s-worst-microsoft-bug-is-not-one-of-them">OPSWAT</a>
+    </article>
   </section>
 
-  <section class="section">
+  <section class="section" aria-labelledby="ai-heading">
     <div class="section-head">
-      <span class="section-chip chip-ai">AI</span>
-      <h2 class="section-title">Artificial Intelligence</h2>
+      <span class="section-chip ai">AI</span>
+      <h2 id="ai-heading">Artificial Intelligence</h2>
     </div>
 
-    <div class="card ai">
-      <h3>Anthropic raises its own misalignment risk rating</h3>
-      <p>In an update to its Risk Report, Anthropic moved catastrophic risk from misalignment from "very low" to "low," and shifted automated AI R&D risk to "uncertain" — citing the capability of a new internal model. Independent evaluator METR reviewed the call and backed it; Anthropic now requires its Responsible Scaling Officer's sign-off before larger training runs proceed.</p>
-      <a class="source" href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">anthropic.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar ai">&#9632;</span> Google launches Nano Banana 3 image model</h3>
+      <p class="summary">Google's newest image model, released December 8 inside the Gemini app, adds object-level editing (change one element without touching the rest of the scene), layer splitting for backgrounds/objects/text, and upscaling — with SynthID watermarking and C2PA content credentials baked into every output.</p>
+      <a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/">Google Blog</a>
+    </article>
 
-    <div class="card ai">
-      <h3>Time names Dario Amodei its 2026 Person of the Year</h3>
-      <p>Time's editors cited the Anthropic CEO for "pioneering a new form of intelligence" and giving voice to both the promise and risks of the AI race, shortly after Anthropic's November 19 Nasdaq listing. Time frames the honor as recognition of influence, not an endorsement or safety certification.</p>
-      <a class="source" href="https://stockanalysis.com/news/time-person-of-the-year-2026-dario-amodei/" target="_blank" rel="noopener">stockanalysis.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar ai">&#9632;</span> MiniMax ships M4, a frontier model built for non-Nvidia chips</h3>
+      <p class="summary">MiniMax's new M4 model went live via API on December 3, explicitly optimized to run efficiently on non-Nvidia silicon as Chinese labs adapt to chip restrictions. Open weights have been promised but not yet released.</p>
+      <a class="source" href="https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come">VentureBeat</a>
+    </article>
 
-    <div class="card ai">
-      <h3>Anthropic bars Claude from new cryptography-breaking research</h3>
-      <p>An updated usage policy, enforced since December 8 across Claude's current models, blocks attempts to develop new attacks on widely used encryption, post-quantum schemes, or the underlying math problems. Anthropic says the change follows a joint disclosure with OpenAI of theoretical weaknesses found while testing unreleased models, with no practical threat to current systems. Routine encryption work is unaffected.</p>
-      <a class="source" href="https://www.techspot.com/news/114888-anthropic-bans-claude-developing-new-ways-crack-encryption.html" target="_blank" rel="noopener">techspot.com →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar ai">&#9632;</span> Alibaba open-sources first Qwen4 model</h3>
+      <p class="summary">Alibaba published Qwen4-35B-A3B on Hugging Face and ModelScope on December 4 under an Apache 2.0 license — a multimodal mixture-of-experts model with a 1-million-token context window that runs locally on standard laptops. The larger Qwen4-Max remains API-only.</p>
+      <a class="source" href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops">VentureBeat</a>
+    </article>
 
-    <div class="card ai">
-      <h3>Google ships Nano Banana 3 image model</h3>
-      <p>Google's latest image model supports precise single-object edits that leave the rest of a scene untouched, splits flat images into editable layers, and upscales to 8K. It's rolling out across the Gemini app, Search, and Workspace apps, with every output carrying a SynthID watermark and C2PA content credentials.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">blog.google →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar ai">&#9632;</span> OpenAI retires GPT-5 and o3 model family from its API</h3>
+      <p class="summary">As of December 11, OpenAI has shut off API access to gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro, pointing developers still on those snapshots toward newer successor models. Requests to the retired model IDs no longer go through.</p>
+      <a class="source" href="https://developers.openai.com/api/docs/deprecations">OpenAI</a>
+    </article>
 
-    <div class="card ai">
-      <h3>DeepMind's CellGemma predicts how cells respond to treatment</h3>
-      <p>This open biology model, built on Gemma 4 and trained on over 564 million cell states, is a sixth the size of DeepMind's prior cellular model but captures substantially more biological signal. In lab tests, compounds it shortlisted made resistant cancer cells more vulnerable to CAR T-cell therapy — an early proof of concept, not a clinical result.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">blog.google →</a>
-    </div>
-
-    <div class="card ai">
-      <h3>Google releases MedGemma 2 for health AI developers</h3>
-      <p>The new open model adds native medical tool-calling — querying EHR data and citing hospital guidelines directly — on top of Gemma 4, in 26B mixture-of-experts and smaller edge-device versions. Google positions it as a developer starting point, not a validated clinical product.</p>
-      <a class="source" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">research.google →</a>
-    </div>
+    <article class="story">
+      <h3><span class="bar ai">&#9632;</span> Report: automated research is accelerating the model release race</h3>
+      <p class="summary">Axios reports that AI labs — OpenAI and Anthropic chief among them — are now shipping new models in a matter of weeks, crediting AI-assisted research for part of the speedup. Skeptics counter that some of the pace reflects repackaging of existing advances to defend market share rather than genuine research acceleration.</p>
+      <a class="source" href="https://cryptobriefing.com/ai-labs-release-models-in-weeks/">CryptoBriefing</a>
+    </article>
   </section>
 
   <footer>
-    Morning Briefing · compiled automatically from public reporting · corrections welcome
+    <p>Compiled automatically from public reporting. Verify critical details against primary sources before acting.</p>
+    <p>Morning Briefing &middot; published daily</p>
   </footer>
 
 </div>
