@@ -201,7 +201,7 @@
   <header class="masthead">
     <p class="kicker">Morning Briefing</p>
     <h1 class="title">Cyber &amp; AI, in 3 minutes</h1>
-    <p class="date-line">Wednesday, December 16, 2026</p>
+    <p class="date-line">Thursday, December 17, 2026</p>
   </header>
 
   <hr class="rule">
@@ -213,33 +213,33 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Woolworths breach balloons to 14 million people; online shopping down until New Year</h3>
-      <p class="summary">Australia's largest grocer confirmed attackers accessed personal data — names, addresses, emails and phone numbers — for roughly 14 million customers, and a second wave of suspicious activity has forced it to keep online ordering, its app and loyalty program offline through the New Year. In-store shopping is unaffected, and the company says it will refund disrupted online orders.</p>
-      <a class="source" href="https://cybernews.com/security/woolworths-cyberattack-online-shopping/">Cybernews</a>
+      <h3><span class="bar cyber">&#9632;</span> Microsoft Exchange zero-day under active attack, no permanent patch yet</h3>
+      <p class="summary">CISA added CVE-2026-145693, a spoofing flaw (CVSS 9.3) in self-managed Exchange/Outlook Web Access, to its Known Exploited Vulnerabilities catalog after confirming active exploitation — an unauthenticated attacker can trigger it with a specially crafted email. Microsoft is pointing admins to the same mitigations used for an earlier exploited Exchange bug while a full fix is finalized.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> "NemesIIS" exploitation surges against Microsoft IIS/.NET servers worldwide</h3>
-      <p class="summary">Attackers are mass-exploiting CVE-2026-142748, a pre-auth RCE in .NET Framework apps hosted on IIS, to plant web shells and steal ASP.NET machine keys — Sophos says it's seen hits across thousands of customer environments, and roughly 3.7 million internet-facing servers fit the vulnerable profile. Japan's JPCERT/CC confirmed domestic organizations have been hit; a patch is available and should be applied immediately.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks">BleepingComputer</a>
+      <h3><span class="bar cyber">&#9632;</span> Fortinet FortiManager/FortiAnalyzer auth-bypass flaw exploited in the wild</h3>
+      <p class="summary">CVE-2026-147577 lets an unauthenticated attacker run commands on FortiManager and FortiAnalyzer (including cloud editions) via crafted HTTP/HTTPS requests. Fortinet confirmed in-the-wild exploitation and CISA added it to its KEV catalog with a short federal remediation deadline; fixed builds are 7.6.9+ and 8.0.3+.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/">BleepingComputer</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Czech Interior Ministry pulls systems offline after serious cyberattack</h3>
-      <p class="summary">The Czech government disconnected its network from the public internet after detecting an intrusion, suspending passport, ID-card and driving-licence issuance nationwide for several days. Police and fire emergency lines kept running; authorities haven't identified the attackers or said whether ransomware was involved.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/">BleepingComputer</a>
+      <h3><span class="bar cyber">&#9632;</span> Cisco Secure Email Gateway bug lets attackers gain root — via a single email</h3>
+      <p class="summary">CVE-2026-131530 is a code-injection flaw in AsyncOS's Anti-Spam engine that lets an unauthenticated remote attacker execute commands as root just by sending a crafted message. Cisco says it's already seeing exploitation; there's no workaround, so the Anti-Spam engine update (3.13.3-118+) is the only fix. It's the third exploited Secure Email Gateway flaw this year.</p>
+      <a class="source" href="https://www.helpnetsecurity.com/2026/12/10/cve-2026-131530-cisco-email-gateway-exploitation/">Help Net Security</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Cyberattack halted LG Energy Solution's global battery production</h3>
-      <p class="summary">A detected intrusion forced the world's second-largest non-Chinese battery maker to suspend production across plants in South Korea, the US, Poland, China, Indonesia and Canada; most restarted within a day after safety checks. The company hasn't confirmed the attack type, though reports point to suspected ransomware, and the halt briefly threatened battery supply to automakers including Tesla and GM.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/">BleepingComputer</a>
+      <h3><span class="bar cyber">&#9632;</span> WhatsApp starts locking out iPhones on outdated iOS amid active malware campaign</h3>
+      <p class="summary">WhatsApp is logging out accounts showing signs of compromise on older iOS versions and will require an update before sign-in can resume, after finding malware that can infect a phone just by visiting a malicious site — the flaw is in iOS itself, not the app. Telegram issued a similar warning days earlier; affected users should update to at least iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.</p>
+      <a class="source" href="https://www.malwarebytes.com/blog/news/2026/12/whatsapp-will-block-vulnerable-iphones-unless-you-update-ios">Malwarebytes</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Critical, unauthenticated Ivanti Endpoint Manager flaw rated 9.8</h3>
-      <p class="summary">CVE-2026-121653 is a SQL-injection flaw in Endpoint Manager's Core component that can be chained to remote code execution with no authentication or user interaction needed. Patch-management vendor Action1 reports active exploitation in the wild; the fix ships in Endpoint Manager 2024 SU8, and any deployment on an older build should be treated as exposed.</p>
-      <a class="source" href="https://www.action1.com/vulnerabilities/cve-2026-121653">Action1</a>
+      <h3><span class="bar cyber">&#9632;</span> 3,500+ fake Hugging Face Spaces used to push game-cheat malware</h3>
+      <p class="summary">JFrog traced a campaign that used 175 Hugging Face accounts to create over 3,500 Spaces advertising fake game cheats, with a matching flood of GitHub repos (amplified by ~340,000 traded stars) driving victims toward a Windows infostealer that targets browser credentials, Roblox/Steam sessions and clipboard data. Most of the activity was created in bursts of over 1,500 repos within 11 hours.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html">The Hacker News</a>
     </article>
   </section>
 
@@ -250,33 +250,33 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> OpenAI ships GPT-6.3 Astra, lands #2 on the Intelligence Index</h3>
-      <p class="summary">OpenAI's new flagship, with native audio/video understanding and a "persistent" mode, launched December 11 in ChatGPT, Codex and the API. Artificial Analysis ranks it a single point behind Anthropic's current top model on its Intelligence Index, at roughly a quarter of the per-task cost of the leader — underscoring how tight the frontier race has gotten on both capability and price.</p>
-      <a class="source" href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">Artificial Analysis</a>
+      <h3><span class="bar ai">&#9632;</span> Google launches a free Gemini Agent that runs your errands</h3>
+      <p class="summary">Google's new proactive Gemini Agent can draft Gmail replies, add deadlines to Calendar, research products and prices across the web, and keep working in the background after you leave the chat — notifying you when something's ready for review. It launched December 14 for free in the US, Canada, Australia and South Korea, with money and outgoing messages still requiring explicit confirmation.</p>
+      <a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Google</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic bars Claude from helping develop new cryptographic attacks</h3>
-      <p class="summary">Following the cross-industry disclosure that AI models had surfaced weaknesses in widely used cryptography, Anthropic added a "Do Not Develop Cryptographic Attacks" clause to its Usage Policy, enforced by new safeguards live on its frontier models. The ban applies even to vetted security researchers in its Cyber Verification Program; ordinary cryptography study, teaching and bug-hunting remain allowed.</p>
-      <a class="source" href="https://stockanalysis.com/news/anthropic-bans-claude-encryption-attacks/">StockAnalysis</a>
+      <h3><span class="bar ai">&#9632;</span> Anthropic, OpenAI and Meta jointly disrupt Russian AI-powered recruitment scam</h3>
+      <p class="summary">The three companies disclosed that a Moscow firm, Skala Technologies, misused Claude, Codex and other AI tools to run a scheme luring economically vulnerable job-seekers in countries including Zimbabwe, DRC and Ecuador into Russia's military with fake high-paying, non-combat job offers. All three banned the associated accounts; Meta also pulled the network's WhatsApp accounts.</p>
+      <a class="source" href="https://www.thestar.com.my/tech/tech-news/2026/12/16/russian-firm-used-ai-to-lure-foreign-men-to-fight-in-ukraine-ai-companies-say">The Star</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Claude Duet leaves research preview, opens to 150+ countries</h3>
-      <p class="summary">Anthropic's proactive agent — which keeps working on tasks after you close the app and messages you when something needs your input — dropped its waitlist on December 10 for Pro, Max, Ultra and Team subscribers at no extra cost, with Team organizations gaining access this week. Anthropic still flags it as more reliable for work tasks than personal errands like booking tickets.</p>
+      <h3><span class="bar ai">&#9632;</span> Anthropic and OpenAI issue rare joint statement on a cryptography weakness their models surfaced</h3>
+      <p class="summary">Researchers at both labs independently found flaws in the mathematical foundations underpinning some widely used internet cryptography while testing unreleased models. Both companies say the issue doesn't affect NIST's post-quantum standards and poses no immediate threat, but are accelerating their own post-quantum migration and adding safeguards so their models won't help develop new attacks on cryptography.</p>
+      <a class="source" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">TechCrunch</a>
+    </article>
+
+    <article class="story">
+      <h3><span class="bar ai">&#9632;</span> Anthropic opens Claude reseller program in Japan and South Korea</h3>
+      <p class="summary">Anthropic launched its Claude Partner Network reseller program across the two countries with nine initial partners, including Samsung SDS, LG CNS, SK AX and Megazone Cloud in Korea and NEC and Nomura Research Institute in Japan. Customers can still buy Claude directly or via Amazon Bedrock and Microsoft Foundry; the broader partner network now counts more than 46,000 participating companies.</p>
+      <a class="source" href="https://koreatimes.co.kr/business/companies/20261215/samsung-sds-lg-cns-megazone-become-official-reseller-of-anthropics-claude">Korea Times</a>
+    </article>
+
+    <article class="story">
+      <h3><span class="bar ai">&#9632;</span> Claude Duet reportedly graduates from research preview to 150+ countries</h3>
+      <p class="summary">Anthropic's proactive agent app — which keeps working on tasks after you close the app and messages you when it needs input — is reported to have dropped its US-only waitlist on December 10, opening to Pro, Max, Ultra and Team subscribers worldwide at no extra cost. Anthropic has flagged it as more reliable for work-style tasks than personal errands like booking tickets.</p>
       <a class="source" href="https://letsdatascience.com/news/anthropic-takes-claude-duet-out-of-research-preview-295b501b">Let's Data Science</a>
-    </article>
-
-    <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic makes "async tools" generally available for agent builders</h3>
-      <p class="summary">Agents built on the Messages API can now keep reasoning or respond to new messages while a slow custom tool call — like a test run or a large document search — finishes in the background, instead of blocking. The feature is GA in the Messages API and in public beta for Claude Managed Agents, available on Opus 4.8 and newer.</p>
-      <a class="source" href="https://claude.com/blog/async-tools">Claude</a>
-    </article>
-
-    <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Google launches Nano Banana 3 with layer-based, object-level image editing</h3>
-      <p class="summary">Google's newest image model can split a generated image into editable layers — backgrounds, individual objects, text — and edit one at a time, with native 2K generation and up to 8K upscaling on select products. It's rolling out globally in the Gemini app, API, Flow, AI Studio and Search, with SynthID watermarking and C2PA credentials on every output.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google</a>
     </article>
   </section>
 
