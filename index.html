@@ -201,7 +201,7 @@
   <header class="masthead">
     <p class="kicker">Morning Briefing</p>
     <h1 class="title">Cyber &amp; AI, in 3 minutes</h1>
-    <p class="date-line">Thursday, December 17, 2026</p>
+    <p class="date-line">Friday, December 18, 2026</p>
   </header>
 
   <hr class="rule">
@@ -213,33 +213,33 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Microsoft Exchange zero-day under active attack, no permanent patch yet</h3>
-      <p class="summary">CISA added CVE-2026-145693, a spoofing flaw (CVSS 9.3) in self-managed Exchange/Outlook Web Access, to its Known Exploited Vulnerabilities catalog after confirming active exploitation — an unauthenticated attacker can trigger it with a specially crafted email. Microsoft is pointing admins to the same mitigations used for an earlier exploited Exchange bug while a full fix is finalized.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html">The Hacker News</a>
+      <h3><span class="bar cyber">&#9632;</span> Crypto explorer Etherscan breached via two Microsoft IIS flaws, one day after patches shipped</h3>
+      <p class="summary">Etherscan disclosed that attackers compromised some of its servers by chaining NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) — Microsoft patched both December 8, and exploitation began within a day. Etherscan has rotated keys and credentials and is still investigating whether user data was accessed; researcher ZachXBT has floated a nation-state motive tied to deanonymizing Ethereum activity, though that's unconfirmed.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Fortinet FortiManager/FortiAnalyzer auth-bypass flaw exploited in the wild</h3>
-      <p class="summary">CVE-2026-147577 lets an unauthenticated attacker run commands on FortiManager and FortiAnalyzer (including cloud editions) via crafted HTTP/HTTPS requests. Fortinet confirmed in-the-wild exploitation and CISA added it to its KEV catalog with a short federal remediation deadline; fixed builds are 7.6.9+ and 8.0.3+.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/">BleepingComputer</a>
+      <h3><span class="bar cyber">&#9632;</span> NemesIIS exploitation keeps spreading: 3,400+ ASP.NET servers hit, self-spreading worm now active</h3>
+      <p class="summary">Huntress's exploitation count for CVE-2026-142748 — a critical code-injection flaw in classic ASP.NET on .NET Framework — climbed from roughly 2,260 affected hosts on December 10 to over 3,395 by December 12, with attackers stealing ASP.NET machine keys to maintain persistent access via ViewState. ESET separately found a self-propagating worm, "NemesIIS Autohunt," spreading across more than 100 countries; patching alone doesn't evict existing footholds, machine keys need rotating too.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/">BleepingComputer</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Cisco Secure Email Gateway bug lets attackers gain root — via a single email</h3>
-      <p class="summary">CVE-2026-131530 is a code-injection flaw in AsyncOS's Anti-Spam engine that lets an unauthenticated remote attacker execute commands as root just by sending a crafted message. Cisco says it's already seeing exploitation; there's no workaround, so the Anti-Spam engine update (3.13.3-118+) is the only fix. It's the third exploited Secure Email Gateway flaw this year.</p>
-      <a class="source" href="https://www.helpnetsecurity.com/2026/12/10/cve-2026-131530-cisco-email-gateway-exploitation/">Help Net Security</a>
+      <h3><span class="bar cyber">&#9632;</span> CISA adds six actively exploited flaws to its KEV catalog, spanning Microsoft, F5, Cisco, Linux and Meta</h3>
+      <p class="summary">The December 9 batch carries a tight three-day federal patch deadline (December 12) for the Microsoft, Cisco and F5 BIG-IP entries, with a December 23 deadline for a separate F5 AI Guardrails flaw. Vendor patches already exist for all six, so the practical advice for any org running this software is the same: patch now rather than wait for a formal mandate.</p>
+      <a class="source" href="https://www.scworld.com/brief/cisa-adds-six-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog">SC World</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> WhatsApp starts locking out iPhones on outdated iOS amid active malware campaign</h3>
-      <p class="summary">WhatsApp is logging out accounts showing signs of compromise on older iOS versions and will require an update before sign-in can resume, after finding malware that can infect a phone just by visiting a malicious site — the flaw is in iOS itself, not the app. Telegram issued a similar warning days earlier; affected users should update to at least iOS 15.8.7, 16.7.15, 17.5 or 18.7.7.</p>
-      <a class="source" href="https://www.malwarebytes.com/blog/news/2026/12/whatsapp-will-block-vulnerable-iphones-unless-you-update-ios">Malwarebytes</a>
+      <h3><span class="bar cyber">&#9632;</span> Official Mailbird Windows installer and update tampered with malware — some users told to reinstall Windows</h3>
+      <p class="summary">Mailbird confirmed the Mailbird Next 4.38.2 Windows installer and in-app updater were compromised to drop malware giving attackers machine access; macOS and mobile are unaffected. Version 4.39.1 (released December 13) includes a scanner for the known malware, but Mailbird is advising a clean OS reinstall on affected PCs and treating any mailbox used there as exposed until passwords and sessions are reset.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/">BleepingComputer</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> 3,500+ fake Hugging Face Spaces used to push game-cheat malware</h3>
-      <p class="summary">JFrog traced a campaign that used 175 Hugging Face accounts to create over 3,500 Spaces advertising fake game cheats, with a matching flood of GitHub repos (amplified by ~340,000 traded stars) driving victims toward a Windows infostealer that targets browser credentials, Roblox/Steam sessions and clipboard data. Most of the activity was created in bursts of over 1,500 repos within 11 hours.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html">The Hacker News</a>
+      <h3><span class="bar cyber">&#9632;</span> Hijacked maintainer account turns a popular Zotero MCP connector into a malware dropper</h3>
+      <p class="summary">A compromised GitHub account was used to push version 0.18.1 of the community <code>zotero-mcp-server</code> PyPI package (42,000+ monthly downloads) on December 10, embedding a downloader that fetches native malware for Windows and macOS when the MCP server is actually run — not just installed. PyPI has since removed 0.18.1; researchers advise pinning to 0.18.0 and auditing any MCP client configs that auto-launch the package.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">The Hacker News</a>
     </article>
   </section>
 
@@ -250,33 +250,33 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Google launches a free Gemini Agent that runs your errands</h3>
-      <p class="summary">Google's new proactive Gemini Agent can draft Gmail replies, add deadlines to Calendar, research products and prices across the web, and keep working in the background after you leave the chat — notifying you when something's ready for review. It launched December 14 for free in the US, Canada, Australia and South Korea, with money and outgoing messages still requiring explicit confirmation.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Google</a>
+      <h3><span class="bar ai">&#9632;</span> OpenAI ships GPT-6.3 Astra with native audio/video understanding and a 24-hour persistent mode</h3>
+      <p class="summary">Launched December 11 across paid ChatGPT tiers, Codex and the API, Astra 6.3 is OpenAI's first model to process sound and motion natively and can now work independently for hours in a new persistent mode. Independent tracker Artificial Analysis places it #2 on its Intelligence Index, just behind Claude; OpenAI has also rated it "Critical" for cybersecurity risk under its preparedness framework and tightened guardrails on higher-risk security requests accordingly.</p>
+      <a class="source" href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic, OpenAI and Meta jointly disrupt Russian AI-powered recruitment scam</h3>
-      <p class="summary">The three companies disclosed that a Moscow firm, Skala Technologies, misused Claude, Codex and other AI tools to run a scheme luring economically vulnerable job-seekers in countries including Zimbabwe, DRC and Ecuador into Russia's military with fake high-paying, non-combat job offers. All three banned the associated accounts; Meta also pulled the network's WhatsApp accounts.</p>
-      <a class="source" href="https://www.thestar.com.my/tech/tech-news/2026/12/16/russian-firm-used-ai-to-lure-foreign-men-to-fight-in-ukraine-ai-companies-say">The Star</a>
+      <h3><span class="bar ai">&#9632;</span> Google DeepMind's Lyria 4 plans a song before it generates one</h3>
+      <p class="summary">Released December 15 in Flow Music, the Gemini API, AI Studio and for Gemini business/Ultra users, Lyria 4 drafts a timestamped plan — tempo, instrumentation, section transitions, lyrics — before generating audio, and lets users feed in their own vocals or playing as a reference track, edit individual stems, and translate lyrics across six languages while preserving the melody. Every output carries an inaudible SynthID watermark.</p>
+      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Google</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic and OpenAI issue rare joint statement on a cryptography weakness their models surfaced</h3>
-      <p class="summary">Researchers at both labs independently found flaws in the mathematical foundations underpinning some widely used internet cryptography while testing unreleased models. Both companies say the issue doesn't affect NIST's post-quantum standards and poses no immediate threat, but are accelerating their own post-quantum migration and adding safeguards so their models won't help develop new attacks on cryptography.</p>
-      <a class="source" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">TechCrunch</a>
+      <h3><span class="bar ai">&#9632;</span> Google brings a cross-app "Gemini Agent" and task-specific "minis" into Workspace</h3>
+      <p class="summary">Announced December 9, the agent executes tasks across Gmail, Chat, Docs, Sheets, Slides and Drive rather than just assisting inside one app, alongside narrower single-purpose "minis" and a new admin console for managing agent identities, permissions and spend. Rollout starts with self-service Business Standard/Plus customers; sensitive actions reportedly still require human approval before they run.</p>
+      <a class="source" href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google Workspace</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic opens Claude reseller program in Japan and South Korea</h3>
-      <p class="summary">Anthropic launched its Claude Partner Network reseller program across the two countries with nine initial partners, including Samsung SDS, LG CNS, SK AX and Megazone Cloud in Korea and NEC and Nomura Research Institute in Japan. Customers can still buy Claude directly or via Amazon Bedrock and Microsoft Foundry; the broader partner network now counts more than 46,000 participating companies.</p>
-      <a class="source" href="https://koreatimes.co.kr/business/companies/20261215/samsung-sds-lg-cns-megazone-become-official-reseller-of-anthropics-claude">Korea Times</a>
+      <h3><span class="bar ai">&#9632;</span> OpenAI posts claimed proofs of major open math conjectures — verification still pending</h3>
+      <p class="summary">OpenAI uploaded AI-generated manuscripts to its public <code>openai/math</code> GitHub repo claiming proofs of a strong form of Vojta's conjecture (December 12) and, separately, of Beal's conjecture, open since 1993 (December 15). Outside mathematicians have not yet confirmed either result, and OpenAI's track record this year — including a disputed Navier-Stokes claim in September — means these should be treated as unverified until independently checked.</p>
+      <a class="source" href="https://openai.com/index/sharing-ai-progress-in-mathematics/">OpenAI</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Claude Duet reportedly graduates from research preview to 150+ countries</h3>
-      <p class="summary">Anthropic's proactive agent app — which keeps working on tasks after you close the app and messages you when it needs input — is reported to have dropped its US-only waitlist on December 10, opening to Pro, Max, Ultra and Team subscribers worldwide at no extra cost. Anthropic has flagged it as more reliable for work-style tasks than personal errands like booking tickets.</p>
-      <a class="source" href="https://letsdatascience.com/news/anthropic-takes-claude-duet-out-of-research-preview-295b501b">Let's Data Science</a>
+      <h3><span class="bar ai">&#9632;</span> UK's AI Security Institute publishes first voluntary technical standards for frontier AI labs</h3>
+      <p class="summary">Published December 10 ahead of the G20 in Miami, the draft practices cover model-security monitoring, transparency about AI-automated R&D, and risk documentation for high-stakes deployments, developed after consultation with Anthropic, Google DeepMind, Meta and OpenAI. AISI stresses the practices are voluntary and not sufficient on their own to manage frontier-AI risk, and no lab has yet formally committed to them.</p>
+      <a class="source" href="https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices">AI Security Institute</a>
     </article>
   </section>
 
