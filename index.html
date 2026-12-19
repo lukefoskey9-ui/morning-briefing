@@ -201,7 +201,7 @@
   <header class="masthead">
     <p class="kicker">Morning Briefing</p>
     <h1 class="title">Cyber &amp; AI, in 3 minutes</h1>
-    <p class="date-line">Friday, December 18, 2026</p>
+    <p class="date-line">Saturday, December 19, 2026</p>
   </header>
 
   <hr class="rule">
@@ -213,33 +213,33 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Crypto explorer Etherscan breached via two Microsoft IIS flaws, one day after patches shipped</h3>
-      <p class="summary">Etherscan disclosed that attackers compromised some of its servers by chaining NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) — Microsoft patched both December 8, and exploitation began within a day. Etherscan has rotated keys and credentials and is still investigating whether user data was accessed; researcher ZachXBT has floated a nation-state motive tied to deanonymizing Ethereum activity, though that's unconfirmed.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">The Hacker News</a>
+      <h3><span class="bar cyber">&#9632;</span> CISA adds a record 22 actively exploited flaws to its KEV catalog in one batch</h3>
+      <p class="summary">The December 16 update spans Veeam, Cisco, F5, SAP NetWeaver, Fortinet FortiWeb and a legacy Zyxel firewall bug, with ten entries carrying critical CVSS scores up to 10.0. Federal civilian agencies face a December 19 patch deadline for the most urgent entries under binding directive BOD 26-04; any organization running this software should treat the deadline as a floor, not a ceiling.</p>
+      <a class="source" href="https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html">Security Affairs</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> NemesIIS exploitation keeps spreading: 3,400+ ASP.NET servers hit, self-spreading worm now active</h3>
-      <p class="summary">Huntress's exploitation count for CVE-2026-142748 — a critical code-injection flaw in classic ASP.NET on .NET Framework — climbed from roughly 2,260 affected hosts on December 10 to over 3,395 by December 12, with attackers stealing ASP.NET machine keys to maintain persistent access via ViewState. ESET separately found a self-propagating worm, "NemesIIS Autohunt," spreading across more than 100 countries; patching alone doesn't evict existing footholds, machine keys need rotating too.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/">BleepingComputer</a>
+      <h3><span class="bar cyber">&#9632;</span> Unpatched Exchange Server zero-day under active attack, nearly two weeks on</h3>
+      <p class="summary">Microsoft confirmed exploitation of CVE-2026-145693 (CVSS 9.3), a spoofing flaw in Outlook Web Access on self-hosted Exchange Server that lets an unauthenticated attacker send a crafted email to trigger it. There is still no permanent fix; Microsoft's interim guidance is to apply the same mitigation issued for the earlier CVE-2026-42897 flaw via the Exchange On-premises Mitigation Tool. Exchange Online is not affected.</p>
+      <a class="source" href="https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/">Help Net Security</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> CISA adds six actively exploited flaws to its KEV catalog, spanning Microsoft, F5, Cisco, Linux and Meta</h3>
-      <p class="summary">The December 9 batch carries a tight three-day federal patch deadline (December 12) for the Microsoft, Cisco and F5 BIG-IP entries, with a December 23 deadline for a separate F5 AI Guardrails flaw. Vendor patches already exist for all six, so the practical advice for any org running this software is the same: patch now rather than wait for a formal mandate.</p>
-      <a class="source" href="https://www.scworld.com/brief/cisa-adds-six-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog">SC World</a>
+      <h3><span class="bar cyber">&#9632;</span> Max-severity SAP NetWeaver bug now being exploited, a month after the patch shipped</h3>
+      <p class="summary">Security firm Onapsis reports attackers actively exploiting CVE-2026-120017, a SAML-authentication-bypass flaw in NetWeaver rated CVSS 10.0 that lets an unauthenticated attacker impersonate privileged users. Observed attacks follow a consistent pattern — pulling SAML metadata, requesting the Fiori launchpad, then submitting forged SAML responses — which defenders can hunt for directly in logs.</p>
+      <a class="source" href="https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/">SecurityWeek</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Official Mailbird Windows installer and update tampered with malware — some users told to reinstall Windows</h3>
-      <p class="summary">Mailbird confirmed the Mailbird Next 4.38.2 Windows installer and in-app updater were compromised to drop malware giving attackers machine access; macOS and mobile are unaffected. Version 4.39.1 (released December 13) includes a scanner for the known malware, but Mailbird is advising a clean OS reinstall on affected PCs and treating any mailbox used there as exposed until passwords and sessions are reset.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/">BleepingComputer</a>
+      <h3><span class="bar cyber">&#9632;</span> Hijacked HashiCorp bot accounts ran secret-stealing CI jobs across a dozen repos</h3>
+      <p class="summary">Aikido Security found two compromised HashiCorp GitHub bot accounts pushing malicious Actions workflows into Vault, Packer and major Terraform provider repositories on December 5, designed to exfiltrate CI/CD secrets and cloud identity tokens while evading GitHub's log masking. No tampering was found on default branches or published releases, but the incident raises the possibility that release-signing credentials were exposed.</p>
+      <a class="source" href="https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk">Aikido Security</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Hijacked maintainer account turns a popular Zotero MCP connector into a malware dropper</h3>
-      <p class="summary">A compromised GitHub account was used to push version 0.18.1 of the community <code>zotero-mcp-server</code> PyPI package (42,000+ monthly downloads) on December 10, embedding a downloader that fetches native malware for Windows and macOS when the MCP server is actually run — not just installed. PyPI has since removed 0.18.1; researchers advise pinning to 0.18.0 and auditing any MCP client configs that auto-launch the package.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">The Hacker News</a>
+      <h3><span class="bar cyber">&#9632;</span> Suspected Akira ransomware bulletproof-hosting operator arrested in Romania</h3>
+      <p class="summary">Acting on a Swiss warrant, Romanian police detained a Ukrainian national accused of running and renting out server infrastructure for the Akira ransomware group, part of a wider international operation that seized or disrupted more than 300 servers and domains. Swiss authorities cautioned the takedown does not mean Akira's activity has stopped.</p>
+      <a class="source" href="https://hackread.com/akira-ransomware-hosting-provider-arrested-romania/">Hackread</a>
     </article>
   </section>
 
@@ -250,33 +250,33 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> OpenAI ships GPT-6.3 Astra with native audio/video understanding and a 24-hour persistent mode</h3>
-      <p class="summary">Launched December 11 across paid ChatGPT tiers, Codex and the API, Astra 6.3 is OpenAI's first model to process sound and motion natively and can now work independently for hours in a new persistent mode. Independent tracker Artificial Analysis places it #2 on its Intelligence Index, just behind Claude; OpenAI has also rated it "Critical" for cybersecurity risk under its preparedness framework and tightened guardrails on higher-risk security requests accordingly.</p>
+      <h3><span class="bar ai">&#9632;</span> OpenAI ships GPT-6.3 Astra, its first model with native audio/video perception</h3>
+      <p class="summary">Rolled out December 11 across paid ChatGPT tiers, Codex and the API, Astra 6.3 processes sound and motion directly rather than through separate transcription, and introduces a persistent mode letting it work independently on complex tasks for far longer than typical reasoning sessions. OpenAI rates it "Critical" for cybersecurity risk under its preparedness framework and has tightened defaults on higher-risk security assistance accordingly.</p>
       <a class="source" href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Google DeepMind's Lyria 4 plans a song before it generates one</h3>
-      <p class="summary">Released December 15 in Flow Music, the Gemini API, AI Studio and for Gemini business/Ultra users, Lyria 4 drafts a timestamped plan — tempo, instrumentation, section transitions, lyrics — before generating audio, and lets users feed in their own vocals or playing as a reference track, edit individual stems, and translate lyrics across six languages while preserving the melody. Every output carries an inaudible SynthID watermark.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Google</a>
+      <h3><span class="bar ai">&#9632;</span> Anthropic opens "Claude Conjectures," a public catalog of AI-generated biology hypotheses</h3>
+      <p class="summary">Published December 17, the catalog holds several hundred candidate discoveries in molecular biology and genomics generated by Anthropic's own research team working with Claude agents. The company says only four have preliminary experimental support so far — including a programmable gene editor and a coral-derived DNA-cutting enzyme — and is explicit that many of the rest may turn out to be wrong or already known.</p>
+      <a class="source" href="https://cryptobriefing.com/anthropic-launches-claude-conjectures-catalog/">Crypto Briefing</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Google brings a cross-app "Gemini Agent" and task-specific "minis" into Workspace</h3>
-      <p class="summary">Announced December 9, the agent executes tasks across Gmail, Chat, Docs, Sheets, Slides and Drive rather than just assisting inside one app, alongside narrower single-purpose "minis" and a new admin console for managing agent identities, permissions and spend. Rollout starts with self-service Business Standard/Plus customers; sensitive actions reportedly still require human approval before they run.</p>
-      <a class="source" href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google Workspace</a>
+      <h3><span class="bar ai">&#9632;</span> Anthropic, OpenAI and Meta jointly disrupt a Russia-linked war-recruitment network built on Claude</h3>
+      <p class="summary">Disclosed December 15, Anthropic says operators it attributes to a Moscow front company used Claude as a back-office tool — building a CRM to track recruits and drafting scripts and payroll material — while human recruiters handled outreach for Russia's war effort. Anthropic recorded roughly 190 people entering the pipeline, with at least 15 confirmed to have arrived in Russia; all three companies have banned the linked accounts.</p>
+      <a class="source" href="https://www.unite.ai/anthropic-disrupts-network-using-claude-for-russian-military-recruitment/">Unite.AI</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> OpenAI posts claimed proofs of major open math conjectures — verification still pending</h3>
-      <p class="summary">OpenAI uploaded AI-generated manuscripts to its public <code>openai/math</code> GitHub repo claiming proofs of a strong form of Vojta's conjecture (December 12) and, separately, of Beal's conjecture, open since 1993 (December 15). Outside mathematicians have not yet confirmed either result, and OpenAI's track record this year — including a disputed Navier-Stokes claim in September — means these should be treated as unverified until independently checked.</p>
-      <a class="source" href="https://openai.com/index/sharing-ai-progress-in-mathematics/">OpenAI</a>
+      <h3><span class="bar ai">&#9632;</span> Arm joins Anthropic to extend its "Model Hardware Standard" to robots and factory fleets</h3>
+      <p class="summary">Announced December 16, Arm becomes a co-developer of Anthropic's open specification for letting AI agents operate physical devices, contributing technology that extends the standard beyond single lab instruments to robotics, industrial automation and networked fleets of sensors. It remains a research preview; an open-source release is planned but not yet dated.</p>
+      <a class="source" href="https://siliconangle.com/2026/12/16/anthropic-brings-arm-onboard-to-advance-the-model-hardware-standard-for-physical-ai-devices/">SiliconANGLE</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> UK's AI Security Institute publishes first voluntary technical standards for frontier AI labs</h3>
-      <p class="summary">Published December 10 ahead of the G20 in Miami, the draft practices cover model-security monitoring, transparency about AI-automated R&D, and risk documentation for high-stakes deployments, developed after consultation with Anthropic, Google DeepMind, Meta and OpenAI. AISI stresses the practices are voluntary and not sufficient on their own to manage frontier-AI risk, and no lab has yet formally committed to them.</p>
-      <a class="source" href="https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices">AI Security Institute</a>
+      <h3><span class="bar ai">&#9632;</span> Anthropic restricts Claude from cryptography-breaking research over hacking fears</h3>
+      <p class="summary">Anthropic has updated its usage policy to block Claude from being used to attempt to break cryptographic systems, following reported concern at the NSA about AI-accelerated code-breaking research. The company acknowledges the new rules may also catch legitimate mathematics and cryptography work and says it is tuning the restriction to cut down false positives.</p>
+      <a class="source" href="https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research">Cointelegraph</a>
     </article>
   </section>
 
