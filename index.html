@@ -201,7 +201,7 @@
   <header class="masthead">
     <p class="kicker">Morning Briefing</p>
     <h1 class="title">Cyber &amp; AI, in 3 minutes</h1>
-    <p class="date-line">Saturday, December 19, 2026</p>
+    <p class="date-line">Sunday, December 20, 2026</p>
   </header>
 
   <hr class="rule">
@@ -213,33 +213,33 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> CISA adds a record 22 actively exploited flaws to its KEV catalog in one batch</h3>
-      <p class="summary">The December 16 update spans Veeam, Cisco, F5, SAP NetWeaver, Fortinet FortiWeb and a legacy Zyxel firewall bug, with ten entries carrying critical CVSS scores up to 10.0. Federal civilian agencies face a December 19 patch deadline for the most urgent entries under binding directive BOD 26-04; any organization running this software should treat the deadline as a floor, not a ceiling.</p>
-      <a class="source" href="https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html">Security Affairs</a>
+      <h3><span class="bar cyber">&#9632;</span> Critical Fortinet FortiManager/FortiAnalyzer auth bypass under active exploitation</h3>
+      <p class="summary">Fortinet disclosed CVE-2026-147577 (CVSS 9.6), an authentication-bypass flaw in the FortiManager and FortiAnalyzer admin interface that lets attackers run commands without logging in, via crafted HTTP/HTTPS requests. Fortinet has identified attacker IPs and a file-based indicator of compromise; CISA added it to its Known Exploited Vulnerabilities catalog with a December 13 federal remediation deadline.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Unpatched Exchange Server zero-day under active attack, nearly two weeks on</h3>
-      <p class="summary">Microsoft confirmed exploitation of CVE-2026-145693 (CVSS 9.3), a spoofing flaw in Outlook Web Access on self-hosted Exchange Server that lets an unauthenticated attacker send a crafted email to trigger it. There is still no permanent fix; Microsoft's interim guidance is to apply the same mitigation issued for the earlier CVE-2026-42897 flaw via the Exchange On-premises Mitigation Tool. Exchange Online is not affected.</p>
-      <a class="source" href="https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/">Help Net Security</a>
+      <h3><span class="bar cyber">&#9632;</span> F5 warns two BIG-IP and AI Guardrails flaws are being exploited as zero-days</h3>
+      <p class="summary">F5 confirmed in-the-wild exploitation of CVE-2026-145717, a critical (CVSS 9.8) remote-code-execution bug in BIG-IP Access Policy Manager, alongside CVE-2026-144435, a server-side request forgery flaw in its AI Guardrails and AI Red Team products. CISA added both to its exploited-vulnerabilities catalog the same day the advisory went out.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Max-severity SAP NetWeaver bug now being exploited, a month after the patch shipped</h3>
-      <p class="summary">Security firm Onapsis reports attackers actively exploiting CVE-2026-120017, a SAML-authentication-bypass flaw in NetWeaver rated CVSS 10.0 that lets an unauthenticated attacker impersonate privileged users. Observed attacks follow a consistent pattern — pulling SAML metadata, requesting the Fiori launchpad, then submitting forged SAML responses — which defenders can hunt for directly in logs.</p>
-      <a class="source" href="https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/">SecurityWeek</a>
+      <h3><span class="bar cyber">&#9632;</span> Self-spreading worm turns NemesIIS into a fast-moving IIS/ASP.NET threat</h3>
+      <p class="summary">Attackers are using automated, worm-like tooling to exploit NemesIIS (CVE-2026-142748), a remote-code-execution bug in classic ASP.NET on IIS servers, hitting over 2,200 hosts within hours of disclosure. Researchers have observed one intrusion where ransomware was deployed just 57 seconds after initial exploitation, underscoring how little time defenders have to patch.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware">BleepingComputer</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Hijacked HashiCorp bot accounts ran secret-stealing CI jobs across a dozen repos</h3>
-      <p class="summary">Aikido Security found two compromised HashiCorp GitHub bot accounts pushing malicious Actions workflows into Vault, Packer and major Terraform provider repositories on December 5, designed to exfiltrate CI/CD secrets and cloud identity tokens while evading GitHub's log masking. No tampering was found on default branches or published releases, but the incident raises the possibility that release-signing credentials were exposed.</p>
-      <a class="source" href="https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk">Aikido Security</a>
+      <h3><span class="bar cyber">&#9632;</span> GitHub's May breach was bigger than first disclosed: 4,300 internal repos copied</h3>
+      <p class="summary">GitHub told enterprise customers on December 10 that a May attack it had previously scoped to around 3,800 internal repositories actually copied roughly 4,300, including one holding the private signing key for GitHub Enterprise Server update packages (since rotated). GitHub maintains no data hosted inside customer accounts or repositories was touched, but some exposed records included customers' names and contact details.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html">The Hacker News</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Suspected Akira ransomware bulletproof-hosting operator arrested in Romania</h3>
-      <p class="summary">Acting on a Swiss warrant, Romanian police detained a Ukrainian national accused of running and renting out server infrastructure for the Akira ransomware group, part of a wider international operation that seized or disrupted more than 300 servers and domains. Swiss authorities cautioned the takedown does not mean Akira's activity has stopped.</p>
-      <a class="source" href="https://hackread.com/akira-ransomware-hosting-provider-arrested-romania/">Hackread</a>
+      <h3><span class="bar cyber">&#9632;</span> Hijacked Zotero MCP server release shipped malware to Windows and macOS users</h3>
+      <p class="summary">An attacker who compromised a maintainer account pushed a malicious version (0.18.1) of the widely used zotero-mcp-server package to PyPI, with matching poisoned Docker images on GHCR. The payload only runs when an AI client actually launches the MCP server, installs a macOS app capable of fetching remote AppleScript, and on Windows disables AMSI and ETW logging to evade detection; PyPI has since quarantined the release.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">The Hacker News</a>
     </article>
   </section>
 
@@ -250,33 +250,27 @@
     </div>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> OpenAI ships GPT-6.3 Astra, its first model with native audio/video perception</h3>
-      <p class="summary">Rolled out December 11 across paid ChatGPT tiers, Codex and the API, Astra 6.3 processes sound and motion directly rather than through separate transcription, and introduces a persistent mode letting it work independently on complex tasks for far longer than typical reasoning sessions. OpenAI rates it "Critical" for cybersecurity risk under its preparedness framework and has tightened defaults on higher-risk security assistance accordingly.</p>
-      <a class="source" href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI</a>
+      <h3><span class="bar ai">&#9632;</span> Google ships its first full-duplex voice model, Gemini Live Duplex 1</h3>
+      <p class="summary">Alongside a refreshed Gemini Live 1, Google's new Duplex 1 model can listen, watch a live camera or screen feed, and speak at the same time rather than taking strict turns — letting it interject with a correction or short acknowledgment mid-sentence. Both models top Artificial Analysis's speech-to-speech leaderboard by Google's own account; Live 1 is rolling out now in the Gemini app, with both available in Google AI Studio.</p>
+      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google Blog</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic opens "Claude Conjectures," a public catalog of AI-generated biology hypotheses</h3>
-      <p class="summary">Published December 17, the catalog holds several hundred candidate discoveries in molecular biology and genomics generated by Anthropic's own research team working with Claude agents. The company says only four have preliminary experimental support so far — including a programmable gene editor and a coral-derived DNA-cutting enzyme — and is explicit that many of the rest may turn out to be wrong or already known.</p>
-      <a class="source" href="https://cryptobriefing.com/anthropic-launches-claude-conjectures-catalog/">Crypto Briefing</a>
+      <h3><span class="bar ai">&#9632;</span> Meta launches Muse Video 2 and Muse Image 2 across its apps</h3>
+      <p class="summary">Meta's new media-generation models produce 720p video clips up to 30 seconds long with synced audio across six aspect ratios, plus images with improved realism, factual accuracy and character consistency. They're rolling out through the Muse app and Meta's developer API first, with wider availability promised across Instagram, WhatsApp, Messenger and the Edits app.</p>
+      <a class="source" href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Meta Newsroom</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic, OpenAI and Meta jointly disrupt a Russia-linked war-recruitment network built on Claude</h3>
-      <p class="summary">Disclosed December 15, Anthropic says operators it attributes to a Moscow front company used Claude as a back-office tool — building a CRM to track recruits and drafting scripts and payroll material — while human recruiters handled outreach for Russia's war effort. Anthropic recorded roughly 190 people entering the pipeline, with at least 15 confirmed to have arrived in Russia; all three companies have banned the linked accounts.</p>
-      <a class="source" href="https://www.unite.ai/anthropic-disrupts-network-using-claude-for-russian-military-recruitment/">Unite.AI</a>
+      <h3><span class="bar ai">&#9632;</span> Anthropic urges governments to legally embed outside evaluators inside AI labs by 2027</h3>
+      <p class="summary">Anthropic published seven principles it wants turned into law, calling for licensed "independent verification organizations" with ongoing, internal-staff-level access to frontier developers to assess catastrophic risks — loss of control, bio-weapons, offensive cyber and automated AI R&amp;D among them — above a proposed compute threshold. The company acknowledges the framework is untested and that qualified evaluators are currently scarce.</p>
+      <a class="source" href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">Anthropic</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Arm joins Anthropic to extend its "Model Hardware Standard" to robots and factory fleets</h3>
-      <p class="summary">Announced December 16, Arm becomes a co-developer of Anthropic's open specification for letting AI agents operate physical devices, contributing technology that extends the standard beyond single lab instruments to robotics, industrial automation and networked fleets of sensors. It remains a research preview; an open-source release is planned but not yet dated.</p>
-      <a class="source" href="https://siliconangle.com/2026/12/16/anthropic-brings-arm-onboard-to-advance-the-model-hardware-standard-for-physical-ai-devices/">SiliconANGLE</a>
-    </article>
-
-    <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic restricts Claude from cryptography-breaking research over hacking fears</h3>
-      <p class="summary">Anthropic has updated its usage policy to block Claude from being used to attempt to break cryptographic systems, following reported concern at the NSA about AI-accelerated code-breaking research. The company acknowledges the new rules may also catch legitimate mathematics and cryptography work and says it is tuning the restriction to cut down false positives.</p>
-      <a class="source" href="https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research">Cointelegraph</a>
+      <h3><span class="bar ai">&#9632;</span> Four US states sue OpenAI, Anthropic, Google, Meta and SpaceX over "ultrahazardous" AI</h3>
+      <p class="summary">Attorneys general from New Mexico, Rhode Island, Kentucky and New Hampshire filed suit in federal court in Rhode Island, arguing frontier AI development should be treated as an ultrahazardous activity — a legal theory more commonly applied to explosives — that could expose companies to strict liability for AI-caused harms. The states are seeking independent safety oversight rather than damages; Anthropic said it agrees independent evaluation should be required by law but disputes the lawsuit's claims.</p>
+      <a class="source" href="https://www.bostonglobe.com/2026/12/16/metro/ai-companies-safety-lawsuit-openai-antropic-meta-google/">The Boston Globe</a>
     </article>
   </section>
 
