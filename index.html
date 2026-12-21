@@ -6,277 +6,233 @@
 <title>Morning Briefing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f5f1;
+    --bg: #f7f5f0;
     --bg-card: #ffffff;
     --text: #1c1b19;
-    --text-soft: #4a4740;
-    --text-faint: #807a6f;
-    --rule: #e4ddd0;
-    --accent-cyber: #9a3324;
-    --accent-ai: #2f5d50;
-    --accent-cyber-bg: #fbeeea;
-    --accent-ai-bg: #eaf2ef;
-    --chip-text: #f7f5f1;
+    --text-muted: #5b574f;
+    --rule: #ddd8cc;
+    --accent-cyber: #9a2b2b;
+    --accent-ai: #1f5c4a;
+    --chip-bg: #efece2;
     --link: #1c1b19;
-    --shadow: rgba(28, 27, 25, 0.06);
+    --shadow: rgba(30, 25, 10, 0.07);
   }
-
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #15140f;
-      --bg-card: #1d1c17;
-      --text: #f0ece2;
-      --text-soft: #c9c3b6;
-      --text-faint: #8d867a;
-      --rule: #322f27;
-      --accent-cyber: #e2766a;
-      --accent-ai: #6fbfa8;
-      --accent-cyber-bg: #2a1d1a;
-      --accent-ai-bg: #182420;
-      --chip-text: #15140f;
-      --link: #f0ece2;
+      --bg: #15161a;
+      --bg-card: #1d1e23;
+      --text: #ecebe6;
+      --text-muted: #a3a097;
+      --rule: #34353c;
+      --accent-cyber: #e2726a;
+      --accent-ai: #5fcf9f;
+      --chip-bg: #262730;
+      --link: #ecebe6;
       --shadow: rgba(0, 0, 0, 0.35);
     }
   }
-
   * { box-sizing: border-box; }
-
-  html, body {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
     margin: 0;
-    padding: 0;
     background: var(--bg);
     color: var(--text);
-  }
-
-  body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+    padding: 0 16px 56px;
   }
-
   .wrap {
     max-width: 680px;
     margin: 0 auto;
-    padding: 40px 20px 64px;
   }
-
-  header.masthead {
-    text-align: center;
-    margin-bottom: 36px;
+  header {
+    padding: 40px 0 28px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 32px;
   }
-
   .kicker {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-faint);
+    color: var(--text-muted);
     margin: 0 0 10px;
   }
-
-  h1.title {
-    font-family: "Source Serif 4", Georgia, serif;
+  h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
     font-weight: 700;
-    font-size: 38px;
-    line-height: 1.1;
+    font-size: clamp(32px, 7vw, 44px);
+    line-height: 1.08;
     margin: 0 0 12px;
     letter-spacing: -0.01em;
   }
-
-  .date-line {
-    font-size: 15px;
-    color: var(--text-soft);
-    font-weight: 500;
+  .date {
+    font-size: 16px;
+    color: var(--text-muted);
     margin: 0;
   }
-
-  .rule {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 28px 0 32px;
+  .deck {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 14px 0 0;
+    max-width: 52ch;
   }
-
-  section.section {
-    margin-bottom: 40px;
-  }
-
+  section.topic { margin-bottom: 44px; }
   .section-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
     margin-bottom: 18px;
   }
-
-  .section-chip {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 5px 10px;
-    border-radius: 5px;
-    color: var(--chip-text);
-  }
-
-  .section-chip.cyber { background: var(--accent-cyber); }
-  .section-chip.ai { background: var(--accent-ai); }
-
   .section-head h2 {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 22px;
-    font-weight: 600;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
     margin: 0;
   }
-
+  .topic-cyber .section-head h2 { color: var(--accent-cyber); }
+  .topic-ai .section-head h2 { color: var(--accent-ai); }
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
   article.story {
     background: var(--bg-card);
     border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 18px 20px;
+    border-radius: 14px;
+    padding: 20px 22px;
     margin-bottom: 14px;
     box-shadow: 0 1px 2px var(--shadow);
   }
-
   article.story h3 {
-    font-size: 16.5px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 600;
     line-height: 1.35;
     margin: 0 0 8px;
   }
-
-  article.story h3 .bar.cyber { color: var(--accent-cyber); }
-  article.story h3 .bar.ai { color: var(--accent-ai); }
-
-  article.story p.summary {
-    font-size: 14.5px;
-    color: var(--text-soft);
-    margin: 0 0 10px;
+  article.story p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
     line-height: 1.55;
   }
-
   article.story a.source {
     display: inline-block;
     font-size: 13px;
     font-weight: 600;
     color: var(--link);
     text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-    padding: 4px 0;
+    padding: 6px 2px;
+    border-bottom: 1px solid currentColor;
   }
-
-  article.story a.source:hover,
-  article.story a.source:focus {
-    border-bottom-color: currentColor;
-  }
-
-  article.story a.source::after {
-    content: " \2192";
-  }
-
+  article.story a.source:hover { opacity: 0.7; }
   footer {
-    text-align: center;
-    margin-top: 36px;
-    padding-top: 24px;
     border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
   }
-
-  footer p {
-    font-size: 12.5px;
-    color: var(--text-faint);
-    margin: 4px 0;
-  }
-
+  footer p { margin: 4px 0; }
   @media (max-width: 420px) {
-    h1.title { font-size: 31px; }
-    .wrap { padding: 28px 16px 48px; }
-    article.story { padding: 16px; }
+    body { padding: 0 12px 48px; }
+    header { padding-top: 28px; }
+    article.story { padding: 16px 16px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="masthead">
+  <header>
     <p class="kicker">Morning Briefing</p>
-    <h1 class="title">Cyber &amp; AI, in 3 minutes</h1>
-    <p class="date-line">Sunday, December 20, 2026</p>
+    <h1>Today in Cyber &amp; AI</h1>
+    <p class="date">Monday, December 21, 2026</p>
+    <p class="deck">The week's most consequential security advisories and AI developments, in under three minutes.</p>
   </header>
 
-  <hr class="rule">
-
-  <section class="section" aria-labelledby="cyber-heading">
+  <section class="topic topic-cyber">
     <div class="section-head">
-      <span class="section-chip cyber">Cyber</span>
-      <h2 id="cyber-heading">Cybersecurity</h2>
+      <h2>Cybersecurity</h2>
+      <div class="rule"></div>
     </div>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Critical Fortinet FortiManager/FortiAnalyzer auth bypass under active exploitation</h3>
-      <p class="summary">Fortinet disclosed CVE-2026-147577 (CVSS 9.6), an authentication-bypass flaw in the FortiManager and FortiAnalyzer admin interface that lets attackers run commands without logging in, via crafted HTTP/HTTPS requests. Fortinet has identified attacker IPs and a file-based indicator of compromise; CISA added it to its Known Exploited Vulnerabilities catalog with a December 13 federal remediation deadline.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">The Hacker News</a>
+      <h3>CISA adds a record 22 flaws to its Known Exploited Vulnerabilities catalog</h3>
+      <p>On December 16, CISA made its largest-ever single addition to the KEV catalog, citing active exploitation across products from Cisco, SAP, Fortinet, Veeam, F5, and Microsoft. Ten of the entries carry critical CVSS scores up to 10.0, and federal agencies were ordered to patch the most urgent batch by December 19.</p>
+      <a class="source" href="https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Security Affairs →</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> F5 warns two BIG-IP and AI Guardrails flaws are being exploited as zero-days</h3>
-      <p class="summary">F5 confirmed in-the-wild exploitation of CVE-2026-145717, a critical (CVSS 9.8) remote-code-execution bug in BIG-IP Access Policy Manager, alongside CVE-2026-144435, a server-side request forgery flaw in its AI Guardrails and AI Red Team products. CISA added both to its exploited-vulnerabilities catalog the same day the advisory went out.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">The Hacker News</a>
+      <h3>Max-severity Cisco ASA/FTD firewall flaw under active attack</h3>
+      <p>Cisco disclosed CVE-2026-131524, a CVSS 10.0 remote code execution bug in the VPN web server of ASA and FTD software, after finding exploitation while resolving a TAC case. Fixed releases shipped back in September and no workaround exists, so unpatched devices — still numbering well over 100,000 by Cisco's own count — remain exposed.</p>
+      <a class="source" href="https://www.helpnetsecurity.com/2026/12/17/cve-2026-131524-cisco-firewalls-dos/" target="_blank" rel="noopener">Help Net Security →</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Self-spreading worm turns NemesIIS into a fast-moving IIS/ASP.NET threat</h3>
-      <p class="summary">Attackers are using automated, worm-like tooling to exploit NemesIIS (CVE-2026-142748), a remote-code-execution bug in classic ASP.NET on IIS servers, hitting over 2,200 hosts within hours of disclosure. Researchers have observed one intrusion where ransomware was deployed just 57 seconds after initial exploitation, underscoring how little time defenders have to patch.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware">BleepingComputer</a>
+      <h3>Critical Drupal JSON:API flaw exploited in the wild — found by Anthropic's OSS scanner</h3>
+      <p>Drupal's security team shipped emergency fixes for CVE-2026-154269, a critical access-bypass bug in JSON:API that lets unauthenticated attackers read restricted field data on sites running the module. The issue was flagged by Anthropic's open-source vulnerability scanner and is already being exploited; CISA added it to KEV the next day.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> GitHub's May breach was bigger than first disclosed: 4,300 internal repos copied</h3>
-      <p class="summary">GitHub told enterprise customers on December 10 that a May attack it had previously scoped to around 3,800 internal repositories actually copied roughly 4,300, including one holding the private signing key for GitHub Enterprise Server update packages (since rotated). GitHub maintains no data hosted inside customer accounts or repositories was touched, but some exposed records included customers' names and contact details.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html">The Hacker News</a>
+      <h3>Microsoft Exchange Server zero-day hijacks Outlook Web Access sessions</h3>
+      <p>Microsoft confirmed active exploitation of CVE-2026-145693, a CVSS 9.3 spoofing flaw in Exchange Server Subscription Edition. Attacks use XSS against Outlook Web Access to hijack authenticated sessions; servers already carrying Microsoft's earlier CVE-2026-42897 mitigation are protected in the meantime.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer →</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar cyber">&#9632;</span> Hijacked Zotero MCP server release shipped malware to Windows and macOS users</h3>
-      <p class="summary">An attacker who compromised a maintainer account pushed a malicious version (0.18.1) of the widely used zotero-mcp-server package to PyPI, with matching poisoned Docker images on GHCR. The payload only runs when an AI client actually launches the MCP server, installs a macOS app capable of fetching remote AppleScript, and on Windows disables AMSI and ETW logging to evade detection; PyPI has since quarantined the release.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">The Hacker News</a>
+      <h3>SAP NetWeaver and FortiWeb join the KEV list with CVSS 10.0 and 9.8 bugs</h3>
+      <p>Among last week's KEV additions, CVE-2026-120017 lets unauthenticated attackers bypass SAML signature checks in SAP NetWeaver AS ABAP to impersonate privileged users, while CVE-2026-142383 is a FortiWeb GUI path-traversal flaw that grants unauthenticated admin access. Both are confirmed under active exploitation.</p>
+      <a class="source" href="https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/" target="_blank" rel="noopener">SecurityOnline →</a>
     </article>
   </section>
 
-  <section class="section" aria-labelledby="ai-heading">
+  <section class="topic topic-ai">
     <div class="section-head">
-      <span class="section-chip ai">AI</span>
-      <h2 id="ai-heading">Artificial Intelligence</h2>
+      <h2>Artificial Intelligence</h2>
+      <div class="rule"></div>
     </div>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Google ships its first full-duplex voice model, Gemini Live Duplex 1</h3>
-      <p class="summary">Alongside a refreshed Gemini Live 1, Google's new Duplex 1 model can listen, watch a live camera or screen feed, and speak at the same time rather than taking strict turns — letting it interject with a correction or short acknowledgment mid-sentence. Both models top Artificial Analysis's speech-to-speech leaderboard by Google's own account; Live 1 is rolling out now in the Gemini app, with both available in Google AI Studio.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google Blog</a>
+      <h3>OpenAI ships GPT-6.3 Astra with native audio/video and a 24-hour persistent mode</h3>
+      <p>OpenAI's new flagship model processes sound and motion directly rather than through transcription, and introduces a "persistent mode" in Codex and the Responses API that lets it work independently on long tasks. It's rolling out now to ChatGPT Plus, Pro, Business, Edu, and Enterprise, and to developers as <code>gpt-6.3-astra</code> at the same API pricing as its predecessor.</p>
+      <a class="source" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI →</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Meta launches Muse Video 2 and Muse Image 2 across its apps</h3>
-      <p class="summary">Meta's new media-generation models produce 720p video clips up to 30 seconds long with synced audio across six aspect ratios, plus images with improved realism, factual accuracy and character consistency. They're rolling out through the Muse app and Meta's developer API first, with wider availability promised across Instagram, WhatsApp, Messenger and the Edits app.</p>
-      <a class="source" href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Meta Newsroom</a>
+      <h3>Google launches Nano Banana 3 with object-level editing and 8K upscaling</h3>
+      <p>Google's newest image model lets users select and edit a single object while leaving the rest of a scene untouched, splits flat images into editable layers, and exports transparent backgrounds. It's rolling out across the Gemini app and Google Pics, with every output carrying a SynthID watermark.</p>
+      <a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Google Blog →</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Anthropic urges governments to legally embed outside evaluators inside AI labs by 2027</h3>
-      <p class="summary">Anthropic published seven principles it wants turned into law, calling for licensed "independent verification organizations" with ongoing, internal-staff-level access to frontier developers to assess catastrophic risks — loss of control, bio-weapons, offensive cyber and automated AI R&amp;D among them — above a proposed compute threshold. The company acknowledges the framework is untested and that qualified evaluators are currently scarce.</p>
-      <a class="source" href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">Anthropic</a>
+      <h3>MiniMax debuts a 2.74-trillion-parameter model built for non-Nvidia chips</h3>
+      <p>MiniMax M4 is a frontier-scale mixture-of-experts model optimized to run efficiently on Chinese chip hardware rather than Nvidia GPUs, available now via API with open weights promised to follow. It's the latest sign that Chinese labs are engineering around export-controlled compute rather than around it.</p>
+      <a class="source" href="https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come/" target="_blank" rel="noopener">VentureBeat →</a>
     </article>
 
     <article class="story">
-      <h3><span class="bar ai">&#9632;</span> Four US states sue OpenAI, Anthropic, Google, Meta and SpaceX over "ultrahazardous" AI</h3>
-      <p class="summary">Attorneys general from New Mexico, Rhode Island, Kentucky and New Hampshire filed suit in federal court in Rhode Island, arguing frontier AI development should be treated as an ultrahazardous activity — a legal theory more commonly applied to explosives — that could expose companies to strict liability for AI-caused harms. The states are seeking independent safety oversight rather than damages; Anthropic said it agrees independent evaluation should be required by law but disputes the lawsuit's claims.</p>
-      <a class="source" href="https://www.bostonglobe.com/2026/12/16/metro/ai-companies-safety-lawsuit-openai-antropic-meta-google/">The Boston Globe</a>
+      <h3>Alibaba releases Qwen4-35B-A3B as open weights under Apache 2.0</h3>
+      <p>Alibaba published the first open checkpoint from its Qwen4 family, a 35B-parameter mixture-of-experts model with a 1-million-token context window, freely licensed for commercial use. The larger Qwen4-Max remains API-only for now.</p>
+      <a class="source" href="https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/" target="_blank" rel="noopener">Tech Insider →</a>
+    </article>
+
+    <article class="story">
+      <h3>Anthropic, OpenAI, and Meta jointly disrupt a Russian war-recruitment network</h3>
+      <p>The three companies banned accounts tied to a Moscow-registered firm that used Claude to build recruitment software, draft scripts, and develop a surveillance app for a deceptive campaign recruiting foreigners into front-line service in Ukraine under the guise of civilian jobs. Anthropic says its automated systems flagged the first account in September, leading to a joint investigation spanning at least 52 people.</p>
+      <a class="source" href="https://thenextweb.com/news/anthropic-openai-and-meta-expose-russian-war-recruitment-scheme" target="_blank" rel="noopener">TNW →</a>
     </article>
   </section>
 
   <footer>
-    <p>Compiled automatically from public reporting. Verify critical details against primary sources before acting.</p>
-    <p>Morning Briefing &middot; published daily</p>
+    <p>Compiled automatically each morning from public reporting. Verify critical details against primary sources before acting.</p>
+    <p>Morning Briefing · lukefoskey9-ui/morning-briefing</p>
   </footer>
 
 </div>
