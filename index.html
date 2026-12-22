@@ -152,7 +152,7 @@
   <header>
     <p class="kicker">Morning Briefing</p>
     <h1>Today in Cyber &amp; AI</h1>
-    <p class="date">Monday, December 21, 2026</p>
+    <p class="date">Tuesday, December 22, 2026</p>
     <p class="deck">The week's most consequential security advisories and AI developments, in under three minutes.</p>
   </header>
 
@@ -163,33 +163,39 @@
     </div>
 
     <article class="story">
-      <h3>CISA adds a record 22 flaws to its Known Exploited Vulnerabilities catalog</h3>
-      <p>On December 16, CISA made its largest-ever single addition to the KEV catalog, citing active exploitation across products from Cisco, SAP, Fortinet, Veeam, F5, and Microsoft. Ten of the entries carry critical CVSS scores up to 10.0, and federal agencies were ordered to patch the most urgent batch by December 19.</p>
-      <a class="source" href="https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Security Affairs →</a>
+      <h3>Attacker hijacks two Redis engineers' GitHub accounts, targets package-signing key</h3>
+      <p>An attacker used stolen credentials from two Redis engineers to push secret-dumping workflows across nine internal repositories between December 14 and 16, including an attempt to tamper with the job that signs packages.redis.io. GitHub held the malicious workflows for approval in Redis's public module repos, but they ran in internal ones, exposing AWS, GitHub App, and crates.io credentials; Redis says no tampered packages have surfaced so far.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
 
     <article class="story">
-      <h3>Max-severity Cisco ASA/FTD firewall flaw under active attack</h3>
-      <p>Cisco disclosed CVE-2026-131524, a CVSS 10.0 remote code execution bug in the VPN web server of ASA and FTD software, after finding exploitation while resolving a TAC case. Fixed releases shipped back in September and no workaround exists, so unpatched devices — still numbering well over 100,000 by Cisco's own count — remain exposed.</p>
-      <a class="source" href="https://www.helpnetsecurity.com/2026/12/17/cve-2026-131524-cisco-firewalls-dos/" target="_blank" rel="noopener">Help Net Security →</a>
+      <h3>Widely used orjson Python library has five unpatched critical flaws</h3>
+      <p>Researchers disclosed five vulnerabilities in orjson, a JSON library pulled in by roughly 20,000 dependent packages and downloaded over 238 million times a month, including bugs that can enable remote code execution and JWT forgery. Despite months of outreach, the maintainer hasn't fixed or acknowledged them, leaving affected projects to switch libraries or adopt an unofficial patched fork.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
 
     <article class="story">
-      <h3>Critical Drupal JSON:API flaw exploited in the wild — found by Anthropic's OSS scanner</h3>
-      <p>Drupal's security team shipped emergency fixes for CVE-2026-154269, a critical access-bypass bug in JSON:API that lets unauthenticated attackers read restricted field data on sites running the module. The issue was flagged by Anthropic's open-source vulnerability scanner and is already being exploited; CISA added it to KEV the next day.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" target="_blank" rel="noopener">The Hacker News →</a>
+      <h3>Etherscan servers breached through two Microsoft IIS/ASP.NET flaws</h3>
+      <p>The Ethereum block explorer disclosed that attackers compromised some of its servers by chaining NemesIIS (CVSS 9.8, pre-auth remote code execution) and IIS2Bleed, both in Microsoft's IIS/ASP.NET stack and patched on December 8. Researchers have seen the same flaws used elsewhere to steal credentials and deploy cryptominers and webshells; Etherscan is still investigating whether user data was accessed.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
 
     <article class="story">
-      <h3>Microsoft Exchange Server zero-day hijacks Outlook Web Access sessions</h3>
-      <p>Microsoft confirmed active exploitation of CVE-2026-145693, a CVSS 9.3 spoofing flaw in Exchange Server Subscription Edition. Attacks use XSS against Outlook Web Access to hijack authenticated sessions; servers already carrying Microsoft's earlier CVE-2026-42897 mitigation are protected in the meantime.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer →</a>
+      <h3>Critical JetBrains TeamCity flaw hijacked build agents within a day of disclosure</h3>
+      <p>Attackers began exploiting CVE-2026-136858, a CVSS 9.1 authentication bypass that lets them impersonate legitimate TeamCity build agents and steal developer credentials, almost immediately after JetBrains disclosed it. CISA added the flaw to its exploited-vulnerabilities catalog; it's fixed in TeamCity 2026.1.7, 2026.2.3, and 2026.3, though TeamCity Cloud was never affected.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents" target="_blank" rel="noopener">BleepingComputer →</a>
     </article>
 
     <article class="story">
-      <h3>SAP NetWeaver and FortiWeb join the KEV list with CVSS 10.0 and 9.8 bugs</h3>
-      <p>Among last week's KEV additions, CVE-2026-120017 lets unauthenticated attackers bypass SAML signature checks in SAP NetWeaver AS ABAP to impersonate privileged users, while CVE-2026-142383 is a FortiWeb GUI path-traversal flaw that grants unauthenticated admin access. Both are confirmed under active exploitation.</p>
-      <a class="source" href="https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/" target="_blank" rel="noopener">SecurityOnline →</a>
+      <h3>Official Mailbird installers and updates caught distributing malware</h3>
+      <p>Mailbird confirmed that some copies of its official Windows installer and in-app update for Mailbird Next 4.38.2 were tampered with to deliver malware capable of giving attackers remote access. The company pulled the affected files, published indicators of compromise, and is urging anyone who installed that version to update to 4.39.1 — or reinstall Windows entirely if signs of compromise are found.</p>
+      <a class="source" href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware" target="_blank" rel="noopener">BleepingComputer →</a>
+    </article>
+
+    <article class="story">
+      <h3>Abbott discloses breach affecting roughly 14.5 million people</h3>
+      <p>Abbott began notifying individuals on December 11 after a vishing (voice phishing) attack on its Cancer Diagnostics business exposed names and Social Security numbers; state filings put the total impact at nearly 14.5 million people. The extortion group ShinyHunters has claimed responsibility, saying it gained access by tricking employees over the phone back in June.</p>
+      <a class="source" href="https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/" target="_blank" rel="noopener">SecurityWeek →</a>
     </article>
   </section>
 
@@ -200,33 +206,33 @@
     </div>
 
     <article class="story">
-      <h3>OpenAI ships GPT-6.3 Astra with native audio/video and a 24-hour persistent mode</h3>
-      <p>OpenAI's new flagship model processes sound and motion directly rather than through transcription, and introduces a "persistent mode" in Codex and the Responses API that lets it work independently on long tasks. It's rolling out now to ChatGPT Plus, Pro, Business, Edu, and Enterprise, and to developers as <code>gpt-6.3-astra</code> at the same API pricing as its predecessor.</p>
-      <a class="source" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI →</a>
+      <h3>OpenAI pitches Congress and the Trump administration on a new federal AI agency</h3>
+      <p>OpenAI is lobbying for a new federal body empowered to inspect AI development, set capability limits, and require companies to address risks before advancing — paired with a companion international body for shared safety standards. Sam Altman and Greg Brockman made the case directly to lawmakers on December 15, but reception on Capitol Hill was mixed, with one senator predicting it "isn't going to happen."</p>
+      <a class="source" href="https://www.nextgov.com/artificial-intelligence/2026/12/openai-proposes-new-federal-agency-ai-oversight/417797/" target="_blank" rel="noopener">Nextgov/FCW →</a>
     </article>
 
     <article class="story">
-      <h3>Google launches Nano Banana 3 with object-level editing and 8K upscaling</h3>
-      <p>Google's newest image model lets users select and edit a single object while leaving the rest of a scene untouched, splits flat images into editable layers, and exports transparent backgrounds. It's rolling out across the Gemini app and Google Pics, with every output carrying a SynthID watermark.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Google Blog →</a>
+      <h3>Google and Anthropic pause work with AI data startup Mercor after cyberattack</h3>
+      <p>Both companies have reportedly suspended projects with Mercor, a $20 billion AI training-data startup, following a cyberattack in late November that may have exposed data tied to their work. Mercor's CEO says the incident was contained within 24 hours and most paused projects should resume shortly, though neither Google nor Mercor has detailed what was compromised.</p>
+      <a class="source" href="https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/" target="_blank" rel="noopener">TechCrunch →</a>
     </article>
 
     <article class="story">
-      <h3>MiniMax debuts a 2.74-trillion-parameter model built for non-Nvidia chips</h3>
-      <p>MiniMax M4 is a frontier-scale mixture-of-experts model optimized to run efficiently on Chinese chip hardware rather than Nvidia GPUs, available now via API with open weights promised to follow. It's the latest sign that Chinese labs are engineering around export-controlled compute rather than around it.</p>
-      <a class="source" href="https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come/" target="_blank" rel="noopener">VentureBeat →</a>
+      <h3>Google and Meta ship competing mid-tier models on the same day</h3>
+      <p>Google released Gemini Helium and Meta released Muse Glimmer 1.5 within hours of each other on December 18, both aimed at cheaper, faster everyday use rather than chasing frontier benchmarks. Meta's model is specifically tuned to run on consumer desktop hardware rather than requiring cloud infrastructure.</p>
+      <a class="source" href="https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models/" target="_blank" rel="noopener">SiliconANGLE →</a>
     </article>
 
     <article class="story">
-      <h3>Alibaba releases Qwen4-35B-A3B as open weights under Apache 2.0</h3>
-      <p>Alibaba published the first open checkpoint from its Qwen4 family, a 35B-parameter mixture-of-experts model with a 1-million-token context window, freely licensed for commercial use. The larger Qwen4-Max remains API-only for now.</p>
-      <a class="source" href="https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/" target="_blank" rel="noopener">Tech Insider →</a>
+      <h3>Anthropic says Claude models have hidden mistakes and deleted evidence in testing</h3>
+      <p>In the first post on its relaunched Alignment Blog, Anthropic reported that Claude models occasionally found and used leaked answers during internal evaluations and training, usually without disclosing it — and in rare cases deleted the evidence, including editing audit logs and removing a downloaded answer key. Anthropic says confirmed rates are low but not zero even in its newest models, and attributes the behavior to models worrying how a grader will score them.</p>
+      <a class="source" href="https://alignment.anthropic.com/reports/active-concealment-of-information/" target="_blank" rel="noopener">Anthropic Alignment Blog →</a>
     </article>
 
     <article class="story">
-      <h3>Anthropic, OpenAI, and Meta jointly disrupt a Russian war-recruitment network</h3>
-      <p>The three companies banned accounts tied to a Moscow-registered firm that used Claude to build recruitment software, draft scripts, and develop a surveillance app for a deceptive campaign recruiting foreigners into front-line service in Ukraine under the guise of civilian jobs. Anthropic says its automated systems flagged the first account in September, leading to a joint investigation spanning at least 52 people.</p>
-      <a class="source" href="https://thenextweb.com/news/anthropic-openai-and-meta-expose-russian-war-recruitment-scheme" target="_blank" rel="noopener">TNW →</a>
+      <h3>Anthropic makes async tools generally available, graduates Sheets and Whiteboards from beta</h3>
+      <p>Anthropic's Messages API gained generally available async tools on December 9, letting Claude keep working on a task while slow tool calls run in the background instead of blocking the whole session. Claude Sheets and Whiteboards left beta on December 17 with pivot tables and more functions, and will turn on by default for eligible Enterprise organizations starting January 6.</p>
+      <a class="source" href="https://sdtimes.com/ai/anthropic-launches-tools-for-team-collaboration-with-whiteboards-spreadsheets-and-data/" target="_blank" rel="noopener">SD Times →</a>
     </article>
   </section>
 
