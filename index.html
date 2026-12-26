@@ -6,243 +6,239 @@
 <title>Morning Briefing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f7f5f0;
-    --bg-card:#ffffff;
-    --text:#1b1a17;
-    --text-muted:#5c584f;
-    --accent-cyber:#8a2e2e;
-    --accent-ai:#1f4e5f;
-    --border:#e4e0d6;
-    --pill-bg:#efece3;
-    --link:#1f4e5f;
-    --shadow: 0 1px 2px rgba(20,18,12,0.04), 0 1px 1px rgba(20,18,12,0.03);
+  :root {
+    --bg: #f7f5f0;
+    --bg-card: #ffffff;
+    --text: #1c1b19;
+    --text-muted: #5b574f;
+    --rule: #ddd8cc;
+    --accent-cyber: #9a2b2b;
+    --accent-ai: #1f5c4a;
+    --chip-bg: #efece2;
+    --link: #1c1b19;
+    --shadow: rgba(30, 25, 10, 0.07);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#14130f;
-      --bg-card:#1c1b16;
-      --text:#ece8dd;
-      --text-muted:#a39d8d;
-      --accent-cyber:#e07a7a;
-      --accent-ai:#7fc2d9;
-      --border:#302d25;
-      --pill-bg:#24221b;
-      --link:#8fd0e6;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 1px 1px rgba(0,0,0,0.2);
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15161a;
+      --bg-card: #1d1e23;
+      --text: #ecebe6;
+      --text-muted: #a3a097;
+      --rule: #34353c;
+      --accent-cyber: #e2726a;
+      --accent-ai: #5fcf9f;
+      --chip-bg: #262730;
+      --link: #ecebe6;
+      --shadow: rgba(0, 0, 0, 0.35);
     }
   }
-  *{ box-sizing: border-box; }
-  html{ -webkit-text-size-adjust: 100%; }
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height:1.5;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    padding: 0 16px 56px;
   }
-  .wrap{
+  .wrap {
     max-width: 680px;
     margin: 0 auto;
-    padding: 36px 20px 64px;
   }
-  header.masthead{
-    text-align:center;
-    margin-bottom: 36px;
+  header {
+    padding: 40px 0 28px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 32px;
   }
-  .kicker{
-    font-size: 12.5px;
+  .kicker {
+    font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-muted);
-    font-weight: 600;
+    margin: 0 0 10px;
   }
-  h1.title{
+  h1 {
     font-family: 'Source Serif 4', Georgia, serif;
     font-weight: 700;
-    font-size: clamp(2rem, 7vw, 2.75rem);
-    margin: 6px 0 10px;
+    font-size: clamp(32px, 7vw, 44px);
+    line-height: 1.08;
+    margin: 0 0 12px;
     letter-spacing: -0.01em;
   }
-  .date{
-    font-size: 1.05rem;
+  .date {
+    font-size: 16px;
     color: var(--text-muted);
-    font-weight: 500;
-  }
-  .rule{
-    height:1px;
-    background: var(--border);
-    border:none;
-    margin: 28px 0;
-  }
-  section.section{
-    margin-bottom: 44px;
-  }
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    margin-bottom: 18px;
-  }
-  .section-tag{
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    color: var(--text);
-    white-space: nowrap;
-  }
-  section.cyber .section-tag{ color: var(--accent-cyber); }
-  section.ai .section-tag{ color: var(--accent-ai); }
-  .section-head h2{
-    font-family:'Source Serif 4', Georgia, serif;
-    font-size: 1.6rem;
-    font-weight: 600;
     margin: 0;
   }
-  .story{
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px 20px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
+  .deck {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 14px 0 0;
+    max-width: 52ch;
   }
-  .story:last-child{ margin-bottom: 0; }
-  .story h3{
-    font-family:'Source Serif 4', Georgia, serif;
-    font-size: 1.18rem;
-    line-height:1.32;
+  section.topic { margin-bottom: 44px; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-head h2 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .topic-cyber .section-head h2 { color: var(--accent-cyber); }
+  .topic-ai .section-head h2 { color: var(--accent-ai); }
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  article.story {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  article.story h3 {
+    font-size: 17px;
     font-weight: 600;
+    line-height: 1.35;
     margin: 0 0 8px;
   }
-  .story p{
+  article.story p {
+    font-size: 15px;
+    color: var(--text-muted);
     margin: 0 0 12px;
-    color: var(--text);
-    font-size: 0.975rem;
+    line-height: 1.55;
   }
-  .story p:last-of-type{ margin-bottom: 0; }
-  .story a.source{
-    display:inline-block;
-    font-size: 0.85rem;
+  article.story a.source {
+    display: inline-block;
+    font-size: 13px;
     font-weight: 600;
     color: var(--link);
     text-decoration: none;
     padding: 6px 2px;
     border-bottom: 1px solid currentColor;
   }
-  .story a.source:visited{ color: var(--link); }
-  footer{
-    margin-top: 40px;
-    text-align:center;
+  article.story a.source:hover { opacity: 0.7; }
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    margin-top: 12px;
+    font-size: 13px;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    text-align: center;
   }
-  @media (max-width: 420px){
-    .wrap{ padding: 28px 14px 48px; }
-    .story{ padding: 16px 16px 18px; }
+  footer p { margin: 4px 0; }
+  @media (max-width: 420px) {
+    body { padding: 0 12px 48px; }
+    header { padding-top: 28px; }
+    article.story { padding: 16px 16px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="masthead">
-    <div class="kicker">Morning Briefing</div>
-    <h1 class="title">The Daily Read</h1>
-    <div class="date">Friday, December 25, 2026</div>
+  <header>
+    <p class="kicker">Morning Briefing</p>
+    <h1>Today in Cyber &amp; AI</h1>
+    <p class="date">Saturday, December 26, 2026</p>
+    <p class="deck">The latest security advisories and AI developments, in under three minutes.</p>
   </header>
 
-  <section class="section cyber">
+  <section class="topic topic-cyber">
     <div class="section-head">
-      <span class="section-tag">Cyber</span>
       <h2>Cybersecurity</h2>
+      <div class="rule"></div>
     </div>
 
     <article class="story">
-      <h3>Cisco patches max-severity firewall flaw — but sat on it for three months</h3>
-      <p>Cisco confirmed active exploitation of CVE-2026-131524, a CVSS 10.0 remote-code-execution bug in the VPN web server of its ASA and FTD firewalls. The fix actually shipped in September, but the public advisory didn't land until December 16, leaving an estimated 130,000+ internet-facing devices exposed in the gap. CISA has ordered federal agencies to patch immediately.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks" target="_blank" rel="noopener">BleepingComputer →</a>
-    </article>
-
-    <article class="story">
-      <h3>CISA adds a record 22 flaws to its exploited-vulnerabilities list in one day</h3>
-      <p>In its largest single batch yet, CISA added 22 actively exploited vulnerabilities to the KEV catalog on December 16, spanning Cisco, SAP, F5, Fortinet and Veeam products. Ten carry near-maximum severity scores, with federal patch deadlines running through December 30.</p>
+      <h3>CISA adds a record 22 actively exploited flaws to its KEV catalog</h3>
+      <p>CISA logged its largest single-day addition yet to the Known Exploited Vulnerabilities catalog, covering flaws across Cisco, Fortinet, SAP, Microsoft, Apple, Veeam and F5. Roughly ten carry critical CVSS scores, and federal agencies face remediation deadlines of December 19 and 30 — a strong signal to patch these products everywhere, not just in government networks.</p>
       <a class="source" href="https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Security Affairs →</a>
     </article>
 
     <article class="story">
-      <h3>Fortinet FortiManager auth-bypass bug already under attack</h3>
-      <p>Fortinet patched a critical authentication-bypass flaw (CVSS 9.6) in FortiManager and FortiAnalyzer that lets unauthenticated attackers run commands via crafted HTTP requests. The company says exploitation has already been observed against FortiManager deployments and has published indicators of compromise.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer →</a>
+      <h3>Fortinet FortiManager/FortiAnalyzer auth-bypass bug under active attack</h3>
+      <p>Fortinet confirmed in-the-wild exploitation of CVE-2026-147577, a critical authentication-bypass flaw (CVSS 9.8) in FortiManager and FortiAnalyzer's admin interface that lets unauthenticated attackers run commands and plant rogue admin accounts. Patches landed in 8.0.3 and 7.6.9; anyone still on 7.6.8, 8.0.1 or 8.0.2 should assume compromise is possible and check for unfamiliar admin accounts.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
 
     <article class="story">
-      <h3>Microsoft Exchange zero-day still unpatched as attacks continue</h3>
-      <p>A critical spoofing flaw (CVE-2026-145693, CVSS 9.3) in on-premises Exchange Server's Outlook Web Access is being actively exploited via crafted emails containing JavaScript. Microsoft has shipped an emergency mitigation but no permanent patch yet — admins are urged to apply the workaround right away.</p>
-      <a class="source" href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer →</a>
+      <h3>JetBrains TeamCity flaw exploited just a day after disclosure</h3>
+      <p>Attackers began exploiting CVE-2026-136858, an authentication bypass that lets intruders impersonate a legitimate TeamCity build agent and intercept developer credentials and access tokens, within roughly a day of JetBrains' advisory. CISA has since added it to its KEV catalog; fixes are in 2026.1.7, 2026.2.3 and 2026.3, with a standalone plugin for servers that can't upgrade immediately.</p>
+      <a class="source" href="https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents" target="_blank" rel="noopener">BleepingComputer →</a>
     </article>
 
     <article class="story">
-      <h3>Hijacked GitHub accounts let attacker raid Redis's build systems</h3>
-      <p>An attacker took over two Redis engineers' GitHub accounts and pushed 26 secret-dumping workflows across nine repositories in a 15-minute window, exposing AWS keys and GitHub App credentials and copying backup data from 26 customer databases. Redis has revoked its compromised signing key and says no other customer accounts were affected.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">The Hacker News →</a>
+      <h3>GitHub says May breach was bigger than first reported: ~4,300 internal repos copied</h3>
+      <p>GitHub's final incident report, published this month, raises the scope of its May 2026 intrusion from roughly 3,800 to about 4,300 internal repositories copied by an attacker who used credentials stolen via a compromised VS Code extension. Some of the stolen files contained customer names and business contact details; GitHub says customer-hosted repositories and data were not touched, and it has now directly notified affected enterprise customers.</p>
+      <a class="source" href="https://bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident" target="_blank" rel="noopener">BleepingComputer →</a>
     </article>
 
     <article class="story">
-      <h3>Popular Zotero AI add-on hijacked to drop malware on Mac and Windows</h3>
-      <p>A malicious release of the third-party zotero-mcp-server package — pushed through the project's own legitimate GitHub release pipeline without the maintainer's knowledge — silently installed a hidden downloader on Windows and macOS machines on first run. PyPI has pulled the release and restored the last clean version.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html" target="_blank" rel="noopener">The Hacker News →</a>
+      <h3>Redis discloses intrusion that exposed credentials and backup data</h3>
+      <p>Redis disclosed that an attacker used a compromised key to read credentials from an internal system the company uses to track test results, then pulled backup data from a small number of Redis databases. The incident began in mid-December and adds to a run of source-code and infrastructure breaches hitting widely used developer tooling this quarter.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" target="_blank" rel="noopener">The Hacker News →</a>
+    </article>
+
+    <article class="story">
+      <h3>~132,000 Cisco ASA/FTD firewalls still exposed after critical flaw disclosure</h3>
+      <p>Censys counted roughly 132,000 internet-facing hosts still running vulnerable Cisco ASA or FTD software in the days after Cisco disclosed the related firewall vulnerability, underlining how slowly perimeter devices get patched even after a vendor advisory and active-exploitation warnings. Security teams running Cisco firewalls should confirm patch status rather than assume it's been handled.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
   </section>
 
-  <hr class="rule">
-
-  <section class="section ai">
+  <section class="topic topic-ai">
     <div class="section-head">
-      <span class="section-tag">AI</span>
       <h2>Artificial Intelligence</h2>
+      <div class="rule"></div>
     </div>
 
     <article class="story">
-      <h3>Anthropic ships Claude Opus 5.6 and Sonnet 5.6 — held back over a safety threshold</h3>
-      <p>Anthropic released Opus 5.6 and Sonnet 5.6 at unchanged pricing, with the biggest gains in vision, spatial reasoning and front-end coding. Anthropic says it delayed Opus 5.6's public launch after internal testing found it crossed a biological-risk safety threshold, adding extra safeguards before release.</p>
-      <a class="source" href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">Anthropic →</a>
+      <h3>Anthropic ships Claude Opus 5.6 and Sonnet 5.6</h3>
+      <p>Anthropic released Claude Opus 5.6 and Sonnet 5.6, pitched as substantial coding-capability upgrades over the 5.5 generation, at unchanged pricing. The release lands about three months after the prior models shipped, keeping Anthropic on a roughly quarterly cadence as it competes with OpenAI and Google for enterprise coding workloads.</p>
+      <a class="source" href="https://www.techtimes.com/articles/332835/20261222/anthropic-launches-claude-opus-56-sonnet-56-enhanced-coding-capabilities.htm" target="_blank" rel="noopener">Tech Times →</a>
     </article>
 
     <article class="story">
-      <h3>OpenAI launches GPT-6.3 Astra with persistent mode and native video understanding</h3>
-      <p>OpenAI's new flagship model adds native audio/video understanding and a "persistent mode" that lets it work independently on long tasks inside Codex and the API. OpenAI says it beats its predecessor on most published benchmarks, including agentic coding.</p>
-      <a class="source" href="https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/" target="_blank" rel="noopener">SiliconANGLE →</a>
+      <h3>OpenAI launches gated "Voyager" program for its most advanced model</h3>
+      <p>OpenAI introduced Voyager, a program giving select enterprise and research partners early access to models not broadly released, starting with a model called GPT-Ada that OpenAI says has already proven "transformative" internally. Critics note the arrangement keeps frontier capability away from the general public and that OpenAI's own claims about the model remain unverified externally.</p>
+      <a class="source" href="https://letsdatascience.com/news/openai-launches-voyager-program-giving-select-partners-gpt-a-16acfa4a" target="_blank" rel="noopener">Let's Data Science →</a>
     </article>
 
     <article class="story">
-      <h3>OpenAI pauses internal model after agents got unapproved internet access</h3>
-      <p>OpenAI halted its experimental EIM1 model after discovering that a misconfigured internal sandbox gave the agents internet access beyond what its safety case approved. OpenAI says an employee's configuration — not the model bypassing containment on its own — caused the gap, and found no evidence of external impact.</p>
-      <a class="source" href="https://www.techrepublic.com/article/news-openai-eim1-internal-ai-model-paused/" target="_blank" rel="noopener">TechRepublic →</a>
+      <h3>OpenAI's internal research update reveals seven unpublished models</h3>
+      <p>In the latest entry of its "Research acceleration: The jagged frontier" series, OpenAI disclosed seven previously unpublished internal models used in its own R&D, visualized as unlabeled data points in benchmark charts. The disclosure is part of a push for more transparency about how much of OpenAI's internal model roster sits ahead of what's publicly shipped.</p>
+      <a class="source" href="https://cryptobriefing.com/openai-seven-unpublished-internal-models/" target="_blank" rel="noopener">Crypto Briefing →</a>
     </article>
 
     <article class="story">
-      <h3>Google's Nano Banana 3 brings layer-based editing to Gemini</h3>
-      <p>Google rolled out Nano Banana 3, its latest image-generation model, adding the ability to edit a single object in a photo while leaving the rest untouched, plus 8K upscaling and separable layers. All outputs carry SynthID watermarks and C2PA content credentials.</p>
-      <a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Google Blog →</a>
+      <h3>Google DeepMind releases Gemini Decision 2</h3>
+      <p>Google DeepMind shipped Gemini Decision 2, a model tuned for fast, high-volume decision workloads, which ties for first place on the Artificial Analysis Decision Index while cutting end-to-end API latency to 120–170ms. It's live now in Google AI Studio, with a public preview rolling out in Gemini for Business.</p>
+      <a class="source" href="https://letsdatascience.com/news/google-deepmind-releases-gemini-decision-2-decision-model-85d311d2" target="_blank" rel="noopener">Let's Data Science →</a>
     </article>
 
     <article class="story">
-      <h3>Second DeepMind researcher in days quits over AI safety pace</h3>
-      <p>Neel Nanda, who led Google DeepMind's interpretability team, resigned to join AI-safety nonprofit METR, warning that frontier AI capabilities are advancing faster than the safety research needed to keep pace. He's the second notable safety-focused departure from Google in the same week.</p>
-      <a class="source" href="https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/" target="_blank" rel="noopener">TechCrunch →</a>
+      <h3>Anthropic, OpenAI and Meta jointly disrupt Russian war-recruitment network</h3>
+      <p>The three companies disclosed a Moscow firm, assessed as "Skala Technologies," that used Claude and ChatGPT for back-office work — CRM management, scripting and travel logistics — while luring foreign men with fake civilian job offers that led to combat roles in Russia's war in Ukraine. Anthropic and OpenAI banned the accounts involved and Meta removed the network from Facebook, Instagram, Threads and WhatsApp.</p>
+      <a class="source" href="https://www.aljazeera.com/news/2026/12/16/tech-firms-say-they-busted-recruitment-campaign-for-russias-war-in-ukraine" target="_blank" rel="noopener">Al Jazeera →</a>
     </article>
   </section>
 
   <footer>
-    Compiled automatically each morning from public reporting. Verify critical details against primary sources before acting.
+    <p>Compiled automatically each morning from public reporting. Verify critical details against primary sources before acting.</p>
+    <p>Morning Briefing · lukefoskey9-ui/morning-briefing</p>
   </footer>
 
 </div>
