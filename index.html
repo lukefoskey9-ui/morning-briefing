@@ -152,7 +152,7 @@
   <header>
     <p class="kicker">Morning Briefing</p>
     <h1>Today in Cyber &amp; AI</h1>
-    <p class="date">Saturday, December 26, 2026</p>
+    <p class="date">Sunday, December 27, 2026</p>
     <p class="deck">The latest security advisories and AI developments, in under three minutes.</p>
   </header>
 
@@ -163,39 +163,33 @@
     </div>
 
     <article class="story">
-      <h3>CISA adds a record 22 actively exploited flaws to its KEV catalog</h3>
-      <p>CISA logged its largest single-day addition yet to the Known Exploited Vulnerabilities catalog, covering flaws across Cisco, Fortinet, SAP, Microsoft, Apple, Veeam and F5. Roughly ten carry critical CVSS scores, and federal agencies face remediation deadlines of December 19 and 30 — a strong signal to patch these products everywhere, not just in government networks.</p>
-      <a class="source" href="https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Security Affairs →</a>
+      <h3>Coinbase loses tens of millions after attacker exploits deposit-processing bug</h3>
+      <p>On Christmas Day, Coinbase confirmed an attacker exploited a software bug in its deposit-processing pipeline to withdraw corporate cash, not customer funds. The exchange says the bug is patched and it's pursuing those responsible; outside trackers estimate the loss at roughly $80–85 million, a figure Coinbase hasn't confirmed.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
 
     <article class="story">
-      <h3>Fortinet FortiManager/FortiAnalyzer auth-bypass bug under active attack</h3>
-      <p>Fortinet confirmed in-the-wild exploitation of CVE-2026-147577, a critical authentication-bypass flaw (CVSS 9.8) in FortiManager and FortiAnalyzer's admin interface that lets unauthenticated attackers run commands and plant rogue admin accounts. Patches landed in 8.0.3 and 7.6.9; anyone still on 7.6.8, 8.0.1 or 8.0.2 should assume compromise is possible and check for unfamiliar admin accounts.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html" target="_blank" rel="noopener">The Hacker News →</a>
+      <h3>Trellix confirms active exploitation of three critical HX Console flaws</h3>
+      <p>Trellix disclosed a maximum-severity SSRF bug (CVSS 10.0) in its HX Console's PDF-generation endpoint alongside two authentication-bypass flaws, warning of exploitation reports from "a small number" of HX appliance customers. All three are fixed in the latest hotfixes; organizations running HX Console should patch immediately rather than wait for confirmation they were targeted.</p>
+      <a class="source" href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/" target="_blank" rel="noopener">Trellix Security Advisory →</a>
     </article>
 
     <article class="story">
-      <h3>JetBrains TeamCity flaw exploited just a day after disclosure</h3>
-      <p>Attackers began exploiting CVE-2026-136858, an authentication bypass that lets intruders impersonate a legitimate TeamCity build agent and intercept developer credentials and access tokens, within roughly a day of JetBrains' advisory. CISA has since added it to its KEV catalog; fixes are in 2026.1.7, 2026.2.3 and 2026.3, with a standalone plugin for servers that can't upgrade immediately.</p>
-      <a class="source" href="https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents" target="_blank" rel="noopener">BleepingComputer →</a>
+      <h3>ScyllaDB Cloud breach: attacker returned using credentials the company thought it had revoked</h3>
+      <p>A zero-day SSRF flaw in an internal build-monitoring tool let an intruder steal a Jenkins admin token and pivot into ScyllaDB's development, CI/CD and production AWS environments. ScyllaDB's own containment removed the attacker's firewall changes within 21 minutes — but the intruder came back days later using credentials that had been deleted at the storage layer without being revoked at the issuing system.</p>
+      <a class="source" href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code" target="_blank" rel="noopener">SecurityWeek →</a>
     </article>
 
     <article class="story">
-      <h3>GitHub says May breach was bigger than first reported: ~4,300 internal repos copied</h3>
-      <p>GitHub's final incident report, published this month, raises the scope of its May 2026 intrusion from roughly 3,800 to about 4,300 internal repositories copied by an attacker who used credentials stolen via a compromised VS Code extension. Some of the stolen files contained customer names and business contact details; GitHub says customer-hosted repositories and data were not touched, and it has now directly notified affected enterprise customers.</p>
-      <a class="source" href="https://bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident" target="_blank" rel="noopener">BleepingComputer →</a>
+      <h3>CISA orders federal agencies to patch exploited Movable Type and CatDV flaws</h3>
+      <p>CISA added vulnerabilities in Six Apart's Movable Type (including a critical command-injection bug, CVE-2026-125615) and Quantum's CatDV Server to its Known Exploited Vulnerabilities catalog this week, citing confirmed in-the-wild attacks. Federal civilian agencies face a December 26 remediation deadline; any organization running either product should treat it as actively targeted.</p>
+      <a class="source" href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks" target="_blank" rel="noopener">SecurityWeek →</a>
     </article>
 
     <article class="story">
-      <h3>Redis discloses intrusion that exposed credentials and backup data</h3>
-      <p>Redis disclosed that an attacker used a compromised key to read credentials from an internal system the company uses to track test results, then pulled backup data from a small number of Redis databases. The incident began in mid-December and adds to a run of source-code and infrastructure breaches hitting widely used developer tooling this quarter.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" target="_blank" rel="noopener">The Hacker News →</a>
-    </article>
-
-    <article class="story">
-      <h3>~132,000 Cisco ASA/FTD firewalls still exposed after critical flaw disclosure</h3>
-      <p>Censys counted roughly 132,000 internet-facing hosts still running vulnerable Cisco ASA or FTD software in the days after Cisco disclosed the related firewall vulnerability, underlining how slowly perimeter devices get patched even after a vendor advisory and active-exploitation warnings. Security teams running Cisco firewalls should confirm patch status rather than assume it's been handled.</p>
-      <a class="source" href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" target="_blank" rel="noopener">The Hacker News →</a>
+      <h3>Mitel confirms eight exploited MiCollab/MiVoice flaws harvesting domain credentials</h3>
+      <p>Mitel confirmed attackers are actively exploiting eight vulnerabilities across MiCollab and MiVoice Business Solution Virtual Instance, including an arbitrary file-upload bug (CVSS 9.9) that leads to remote code execution. CISA has added all eight to its KEV catalog with a three-day federal patch deadline; researchers say the campaign is aimed at harvesting LDAP admin credentials from compromised hosts.</p>
+      <a class="source" href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">The Hacker News →</a>
     </article>
   </section>
 
@@ -206,33 +200,27 @@
     </div>
 
     <article class="story">
-      <h3>Anthropic ships Claude Opus 5.6 and Sonnet 5.6</h3>
-      <p>Anthropic released Claude Opus 5.6 and Sonnet 5.6, pitched as substantial coding-capability upgrades over the 5.5 generation, at unchanged pricing. The release lands about three months after the prior models shipped, keeping Anthropic on a roughly quarterly cadence as it competes with OpenAI and Google for enterprise coding workloads.</p>
-      <a class="source" href="https://www.techtimes.com/articles/332835/20261222/anthropic-launches-claude-opus-56-sonnet-56-enhanced-coding-capabilities.htm" target="_blank" rel="noopener">Tech Times →</a>
+      <h3>OpenAI launches GPT-6.2 Cyber, a gated model for finding and patching exploits</h3>
+      <p>OpenAI released GPT-6.2 Cyber, which it rates "critical" under its own Preparedness Framework and restricts to vetted customers in its Daybreak Red offensive-security tier (also available via AWS Bedrock with US government approval). OpenAI claims an 82.7% success rate on its ExploitBench Plus benchmark, ahead of Google's Gemini Titanium and Anthropic's Claude Mythos 5.2 by its own measure.</p>
+      <a class="source" href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">OpenAI →</a>
     </article>
 
     <article class="story">
-      <h3>OpenAI launches gated "Voyager" program for its most advanced model</h3>
-      <p>OpenAI introduced Voyager, a program giving select enterprise and research partners early access to models not broadly released, starting with a model called GPT-Ada that OpenAI says has already proven "transformative" internally. Critics note the arrangement keeps frontier capability away from the general public and that OpenAI's own claims about the model remain unverified externally.</p>
-      <a class="source" href="https://letsdatascience.com/news/openai-launches-voyager-program-giving-select-partners-gpt-a-16acfa4a" target="_blank" rel="noopener">Let's Data Science →</a>
+      <h3>Google launches Gemini Titanium, its first dedicated frontier cyber-defense model</h3>
+      <p>Google introduced Gemini Titanium, a cybersecurity-specialized model restricted to vetted partners (CrowdStrike, Palo Alto Networks, Fortinet, SentinelOne and others) through a new "Fairwind Beacon" access tier. Google and partners report it finding substantially more verified vulnerabilities than rival models in autonomous testing, as frontier labs increasingly race to arm defenders with the same capability offense-focused models already have.</p>
+      <a class="source" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Google Blog →</a>
     </article>
 
     <article class="story">
-      <h3>OpenAI's internal research update reveals seven unpublished models</h3>
-      <p>In the latest entry of its "Research acceleration: The jagged frontier" series, OpenAI disclosed seven previously unpublished internal models used in its own R&D, visualized as unlabeled data points in benchmark charts. The disclosure is part of a push for more transparency about how much of OpenAI's internal model roster sits ahead of what's publicly shipped.</p>
-      <a class="source" href="https://cryptobriefing.com/openai-seven-unpublished-internal-models/" target="_blank" rel="noopener">Crypto Briefing →</a>
+      <h3>OpenAI closes out 2026 having shipped roughly 50 models</h3>
+      <p>Fortune reports OpenAI has released 51 AI models so far this year — nearly one a week — with its newest two, GPT-6.2 Cyber and the invite-only GPT-Ada, available only to customers who apply and get accepted. The pace underscores how far model-release cadence among frontier labs has accelerated beyond the headline flagship launches most users actually see.</p>
+      <a class="source" href="https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/" target="_blank" rel="noopener">Fortune →</a>
     </article>
 
     <article class="story">
-      <h3>Google DeepMind releases Gemini Decision 2</h3>
-      <p>Google DeepMind shipped Gemini Decision 2, a model tuned for fast, high-volume decision workloads, which ties for first place on the Artificial Analysis Decision Index while cutting end-to-end API latency to 120–170ms. It's live now in Google AI Studio, with a public preview rolling out in Gemini for Business.</p>
-      <a class="source" href="https://letsdatascience.com/news/google-deepmind-releases-gemini-decision-2-decision-model-85d311d2" target="_blank" rel="noopener">Let's Data Science →</a>
-    </article>
-
-    <article class="story">
-      <h3>Anthropic, OpenAI and Meta jointly disrupt Russian war-recruitment network</h3>
-      <p>The three companies disclosed a Moscow firm, assessed as "Skala Technologies," that used Claude and ChatGPT for back-office work — CRM management, scripting and travel logistics — while luring foreign men with fake civilian job offers that led to combat roles in Russia's war in Ukraine. Anthropic and OpenAI banned the accounts involved and Meta removed the network from Facebook, Instagram, Threads and WhatsApp.</p>
-      <a class="source" href="https://www.aljazeera.com/news/2026/12/16/tech-firms-say-they-busted-recruitment-campaign-for-russias-war-in-ukraine" target="_blank" rel="noopener">Al Jazeera →</a>
+      <h3>Chinese labs keep shipping open-weight models at pace</h3>
+      <p>Ant Group released Ling-3.3-flash and Alibaba shipped HappyShrimp 2.0, a new open-weight music-generation model, among the latest entries in China's fast-moving open-weight release cycle. The steady cadence of open releases from Alibaba, Ant and peers continues to pressure Western labs' more tightly gated distribution strategies on price and openness.</p>
+      <a class="source" href="https://agihunt.info/en/daily/2026-12-26" target="_blank" rel="noopener">AGI Hunt →</a>
     </article>
   </section>
 
